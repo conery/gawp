@@ -7,7 +7,7 @@ Then we'll add more plugins to illustrate additional features of the command lin
 
 ### Sample Data and Project Directory
 
-Here is a zip file with three small Imaris spreadsheets and a minimal configuration file:  (../data/gawp_demo.zip).
+Download the archive with the test data (you'll find a link in the README section of the GitHib repo at [https://github.com/conery/gawp](https://github.com/conery/gawp)).
 
 To start this tutorial download and unzip the test data
 You should end up with a new folder named `gawp_demo` with the following items:

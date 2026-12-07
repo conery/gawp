@@ -47,6 +47,20 @@ usage: gawp [-h] [--log X] [--preview] [--config F] {run,review,status} ...
 
 See https://conery.github.io/gawp.
 
+### Sample Data
+
+To download the data set for the tutorials click this link: [gawp_demo.zip](data/gawp_demo.zip).  When you unzip the archive you will have a new folder named `gawp_demo` with the following items:
+
+```
+gawp_demo
+├── data                    # a folder for the sample notebooks
+│   ├── herm_5.xlsx         # three Imaris spreadsheets with sample data
+│   ├── herm_7.xlsx
+│   └── herm_9.xlsx
+├── gawp.toml               # project configuration file
+└── meiotic_stages.xlsx     # stage breaks
+```
+
 ## Acknowledgments
 
 The original GAP pipeline:

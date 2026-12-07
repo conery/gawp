@@ -7,8 +7,9 @@ Then we'll add more plugins to illustrate additional features of the command lin
 
 ### Sample Data and Project Directory
 
-An archive with sample data can be downloaded from GitHub.
-To start this tutorial download and unzip the folder.
+Here is a zip file with three small Imaris spreadsheets and a minimal configuration file:  (../data/gawp_demo.zip).
+
+To start this tutorial download and unzip the test data
 You should end up with a new folder named `gawp_demo` with the following items:
 
 ```
@@ -18,6 +19,7 @@ gawp_demo
 │   ├── herm_7.xlsx
 │   └── herm_9.xlsx
 ├── gawp.toml               # project configuration file
+└── meiotic_stages.xlsx     # stage breaks
 ```
 
 Throughout the rest of the tutorial we'll assume you will be running `gawp` from this folder.

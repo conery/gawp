@@ -1,12 +1,12 @@
 # GAWP
 
-### Germline Analysis with Pandas
+<p align="center">
+  <img src="./docs/images/magnific_gremlin.jpg" alt="gremlin image" width="200" style="float: right; margin: 0 15px 10px 0; width: 200px;">
+</p>
 
-<img src="https://github.com/conery/gawp/docs/images/magnific_gremlin.png" width="400">
+## Germline Analysis with Pandas
 
-
-In 2021 Toraason _et al_ described an analysis pipeline for processing images of _C. elegans_ germlines.
-They describe a _linearization_ algorithm that "straightens out" the image of a germline and maps the locations of developing germ cells to locations on the straight line.
+In 2021 Toraason _et al_ described an analysis pipeline for processing images of _C. elegans_ germlines.  A _linearization_ algorithm "straightens out" the image of a germline and maps the locations of developing germ cells to the straight line.
 
 The code in this repo defines a Python module named `gawp` (Germline Analysis With Pandas) that has an updated version of GAP, the R script described in Toraason _et al_.  The functions defined in `gawp` can be called from command line scripts for batch processing or from Jupyter notebooks for exploration and visualization of single germlines
 
@@ -21,15 +21,15 @@ In this example there are 250 cells (yellow circles) and 17 markers (labeled A t
 
 
 
-<img src="https://github.com/conery/gawp/raw/main/docs/images/germline.png" width="400">
+<img src="./docs/images/germline.png" width="400">
 
 The algorithm maps each cell to the center line by finding the line segment closest to the cell and computing the intersection of a line through the cell and orthogonal to the segment.  This closeup view shows the intersections of the first few cells in the example data:
 
-<img src="https://github.com/conery/gawp/raw/main/docs/images/intersections.png" width="200">
+<img src="./docs/images/intersections.png" width="200">
 
 The final output is a new spreadsheet with the $x$ coordinates of cells range from 0 to 1, based on normalizing the locations where they map to the center line:
 
-<img src="https://github.com/conery/gawp/raw/main/docs/images/linearized.png" width="600">
+<img src="./docs/images/linearized.png" width="600">
 
 ### Reference
 

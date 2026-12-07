@@ -43,13 +43,11 @@ $ gawp --help
 usage: gawp [-h] [--log X] [--preview] [--config F] {run,review,status} ...
 ```
 
-## Documentation
+## Documentation and Tutorials
 
-See https://conery.github.io/gawp.
+A complete description of the GAWP module and tutorials for how to use it from the command line or from a Jupyter notebook can be found at https://conery.github.io/gawp.
 
-### Sample Data
-
-To download the data set for the tutorials click this link: [gawp_demo.zip](data/gawp_demo.zip?raw=true).  When you unzip the archive you will have a new folder named `gawp_demo` with the following items:
+The data set for the tutorials is in a file named [gawp_demo.zip](data/gawp_demo.zip?raw=true).  When you unzip the archive you will have a new folder named `gawp_demo` with the following items:
 
 ```
 gawp_demo

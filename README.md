@@ -61,8 +61,6 @@ gawp_demo
 
 ## Acknowledgments
 
-The original GAP pipeline:
-
 [^1]: Toraason, Erik, Victoria L. Adler, Nicole A. Kurhanewicz, et al. “Automated and Customizable Quantitative Image Analysis of Whole _Caenorhabditis Elegans_ Germlines.” Genetics 217, no. 3 (2021): iyab010. https://doi.org/10.1093/genetics/iyab010.
 
 GAWP makes extensive use of several data science libraries:
@@ -74,6 +72,8 @@ GAWP makes extensive use of several data science libraries:
 * the [GeoPandas](https://geopandas.org/en/stable/) library allows use to store Shapely objects in Pandas dataframes for efficient vectorized calculations 
 
 * the notebooks use [Bokeh](https://docs.bokeh.org/en/latest/index.html#) for visualizing results
+
+The "GAWP Gremlin" graphic is from Magnific (<a href="https://www.magnific.com/free-vector/cartoon-cute-monster-set-funny-fantastic-creatures-with-angry-happy-surprised-emotions_2238482.htm">Image by vectorpouch on Magnific</a>)
 
 ## Copyright
 

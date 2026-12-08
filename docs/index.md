@@ -1,5 +1,11 @@
 # GAWP:  Germline Analysis with Pandas
 
+###### John Conery</br>University of Oregon
+
+<p align="center">
+  <img src="images/magnific_gremlin.jpg" alt="gremlin image" width="200" style="float: right; margin: 10px 15px 10px 0; width: 200px;">
+</p>
+
 GAWP is a rewrite and extension of the original Germline Analysis Pipeline (GAP) from the Libuda Lab at the University of Oregon.[^1]
 
 [^1]: Toraason, Erik, Victoria L. Adler, Nicole A. Kurhanewicz, et al. “Automated and Customizable Quantitative Image Analysis of Whole _Caenorhabditis Elegans_ Germlines.” Genetics 217, no. 3 (2021): iyab010. https://doi.org/10.1093/genetics/iyab010.

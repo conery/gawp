@@ -1,10 +1,11 @@
 # GAWP
 
+## Germline Analysis with Pandas
+
 <p align="center">
   <img src="./docs/images/magnific_gremlin.jpg" alt="gremlin image" width="200" style="float: right; margin: 0 15px 10px 0; width: 200px;">
 </p>
 
-## Germline Analysis with Pandas
 
 In 2021 Toraason _et al_[^1] described an analysis pipeline for processing images of _C. elegans_ germlines.  A _linearization_ algorithm "straightens out" the image of a germline and maps the locations of developing germ cells to the straight line.
 

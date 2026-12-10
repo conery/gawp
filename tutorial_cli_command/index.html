@@ -169,12 +169,10 @@ The default is `gawp.toml` in the current directory. -->
 <p>Go ahead and type the command shown below.
 It will run the sample workflow on a single spreadsheet named <code>herm_5.xlsx</code>:</p>
 <pre><code>$ gawp run --preview --file data/herm_5.xlsx 
-...                                                                                                                                       
-Preview for herm_5:
-                          point                               
-pdk.123  POINT (19.469 128.836)
-pdk.174   POINT (1.258 138.006)
-pdk.293  POINT (21.258 112.538)
+...                                                                                             $ gawp run --preview --file data/herm_5.xlsx 
+INFO     config: added geometry
+INFO     Linearizing herm_5
+INFO       geometry.position_frame: 100 foci 
 ...
 </code></pre>
 <div class="admonition note">
@@ -224,6 +222,8 @@ Debug messages are mainly for developers but they might have some useful informa
     <script>var base_url = "..";</script>
     <script src="../js/theme_extra.js"></script>
     <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       <script src="../search/main.js"></script>
     <script>
         jQuery(function () {

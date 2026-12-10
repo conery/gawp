@@ -144,7 +144,16 @@ Go ahead and open <code>gawp.toml</code> now.</p>
 <p>That line is a <strong>section header</strong>.
 It has the name of a plugin enclosed in square brackets.</p>
 <p>The fact that there is only one plugin name in this configuration file means <code>gawp</code> will execute only this one step when we run it.
-This plugin fetches the locations of foci from a Position sheet; a workflow that consists of just this step will simply read the positions and write them to the output file.</p>
+The plugin fetches the locations of foci from the Position sheet; a workflow that consists of just this step will simply read the positions and write them to the output file:</p>
+<pre><code>$ gawp --log quiet run --preview --file data/herm_5.xlsx
+Preview for herm_5:
+                          point
+
+pdk.123  POINT (19.469 128.836)
+pdk.174   POINT (1.258 138.006)
+pdk.293  POINT (21.258 112.538)
+...
+</code></pre>
 <div class="admonition info">
 <p class="admonition-title">Section Names Define Plugins</p>
 <p>The important message to take away from this part of the tutorial is that <code>gawp</code> will run only the plugins that appear as section headers in the configuration file.</p>
@@ -216,6 +225,8 @@ That plugin also has several options, but since the configuration file did not i
     <script>var base_url = "..";</script>
     <script src="../js/theme_extra.js"></script>
     <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       <script src="../search/main.js"></script>
     <script>
         jQuery(function () {

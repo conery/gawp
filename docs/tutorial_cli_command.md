@@ -42,12 +42,10 @@ It will run the sample workflow on a single spreadsheet named `herm_5.xlsx`:
 
 ```
 $ gawp run --preview --file data/herm_5.xlsx 
-...                                                                                                                                       
-Preview for herm_5:
-                          point                               
-pdk.123  POINT (19.469 128.836)
-pdk.174   POINT (1.258 138.006)
-pdk.293  POINT (21.258 112.538)
+...                                                                                             $ gawp run --preview --file data/herm_5.xlsx 
+INFO     config: added geometry
+INFO     Linearizing herm_5
+INFO       geometry.position_frame: 100 foci 
 ...
 ```
 

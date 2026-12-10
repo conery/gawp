@@ -14,7 +14,18 @@ That line is a **section header**.
 It has the name of a plugin enclosed in square brackets.
 
 The fact that there is only one plugin name in this configuration file means `gawp` will execute only this one step when we run it.
-This plugin fetches the locations of foci from a Position sheet; a workflow that consists of just this step will simply read the positions and write them to the output file.
+The plugin fetches the locations of foci from the Position sheet; a workflow that consists of just this step will simply read the positions and write them to the output file:
+
+```
+$ gawp --log quiet run --preview --file data/herm_5.xlsx
+Preview for herm_5:
+                          point
+                               
+pdk.123  POINT (19.469 128.836)
+pdk.174   POINT (1.258 138.006)
+pdk.293  POINT (21.258 112.538)
+...
+```
 
 !!! info "Section Names Define Plugins"
     The important message to take away from this part of the tutorial is that `gawp` will run only the plugins that appear as section headers in the configuration file.

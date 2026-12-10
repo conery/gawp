@@ -34,10 +34,11 @@ def initialize_config(text = None, fn = None):
 
     def create_geometry_plugins(dct):
         '''
-        Pull out the subsections for foci and measurements, instantiate those two
-        subclasses, and then save them as members of a Geometry object.  The foci
-        section is required, but measurements can be set to None if it's not in 
-        the configuration.
+        Pull out the subsections for foci, measurements, and linearization.
+        The foci section is required.  Measuremens is requred if linearization
+        is included.
+         
+        Instantiate the subclasses and save them as members of a Geometry object.  
         '''
         foci_opts = dct.pop('foci', None)
         if foci_opts is None:
@@ -51,11 +52,20 @@ def initialize_config(text = None, fn = None):
         else:
             mp = Measurements(**(dct|meas_opts))
             logging.debug(f'  config: geometry.measurements')
+
+        lp = dct.pop('linearize', None)
+        if lp is None:
+            logging.debug(f'  config: no linearization')
+        elif mp is None:
+            raise ValueError("configuration: linearization requires measurements")
+        else:
+            lp = True
+            logging.debug(f'  config: linearize')
             
         if bogus := [k for (k,v) in dct.items() if isinstance(v,dict)]:
             raise ValueError(f'unknown geometry sections: {bogus}')
 
-        return Geometry(fp, mp)
+        return Geometry(fp, mp, lp)
 
     def create_join_plugins(dct):
         sheets = []

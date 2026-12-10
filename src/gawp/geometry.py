@@ -36,9 +36,9 @@ class GeoBase(Plugin):
 
 class Geometry:
 
-    def __init__(self, foci, measures):
+    def __init__(self, foci, measures, linearize):
         '''
-        Initializations for linearization calculations.
+        Settings for linearization calculations.
 
         Arguments:
             foci:  an instance of the Foci subclass
@@ -46,6 +46,7 @@ class Geometry:
         '''
         self.foci = foci
         self.measurements = measures
+        self.linearize = linearize
         self.position_frame = None
         self.segment_frame = None
         self.linearized_frame = None
@@ -57,29 +58,30 @@ class Geometry:
     def apply(self, xls):
         '''
         Fetch the position sheet from the XLS file, get the locations of foci.
+        
         If measurements are configured fetch them.
+
+        If the linearization plugin is installed create a frame that combines 
+        the positions with the line segments, compute distances from each point 
+        to each line segment, then find the minimum distance.
+
+        Arguments:
+            xls: the spreadsheet file with a Positions sheet
+
+        Returns:
+            a dataframe with columns based on installed plugins
         '''
         self.position_frame = self.foci.apply(xls)
         logging.info(f'  geometry.position_frame: {len(self.position_frame)} foci')
 
         if self.measurements:
             self.measurements_frame = self.measurements.apply(xls)
+            logging.info(f'  geometry.measurements_frame: {len(self.measurements_frame)} points')       
             self.segment_frame = self.measurements.create_segments(self.measurements_frame)
-            self.measurements.add_equations(self.segment_frame)
-            logging.info(f'  geometry.measurements_frame: {len(self.measurements_frame)} points')
-        # else:
-        #     logging.warn(f'  no measurements')
-        
 
-    def linearize(self, include_stages=True):
-        '''
-        Create a frame that combines the positions with the line segments, compute
-        distances from each point to each line segment, then find the minimum distance.
-        '''
-        # If the app didn't ask for measurements just save the foci
-        if self.measurements is None:
-            res = self.linearized_frame = self.position_frame
-        else:
+        if self.linearize:
+            self.measurements.add_equations(self.segment_frame)
+
             # add the index (the unique identifier for each data point) as a column named 'uid'
             positions = self.position_frame.reset_index(names='uid')
 
@@ -89,10 +91,6 @@ class Geometry:
             # compute the distance for each combination
             distances = self.compute_distances(product)
 
-            # # copy the stages column if the app uses it
-            # if include_stages:
-            #     distances['stage'] = product['stage']
-
             # find the minimum distance, save info about where the distance was found
             merged = self.minimum_distance(distances, product)
 
@@ -100,9 +98,16 @@ class Geometry:
             self.add_normalized_locations(merged, self.segment_frame)
 
             # all done, save the result for future plugins
-            res = self.linearized_frame = merged.set_index('uid')
+            self.linearized_frame = merged.set_index('uid')
 
-        return res
+        # if self.linearize:
+        #     res = self.linearized_frame
+        # elif self.measurements:
+        #     res = self.measurements_frame, self.segment_frame
+        # else:
+        #     res = self.position_frame
+
+        return self.linearized_frame if self.linearize else self.position_frame
 
     def compute_distances(self, df: gp.GeoDataFrame):
         '''

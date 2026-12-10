@@ -34,23 +34,35 @@ Not surprisingly, the plugin calls the standalone functions -- it's goal is to a
 ### Geometry, Foci, and Measurements
 
 The locations of foci, measurements, and other items are typically saved on the "Positions" sheet of spreadsheets exported by Imaris.
-GAWP's Geometry plugin reads and organizes this data.
+GAWP's Geometry plugins read and organize this data.
+
+The final result computed by the Geometry plugins will be a data frame that is indexed by the names of foci and with columns for the $x$ and $y$ locations and other attributes of the foci.
+
+#### `geometry`
 
 To use some terminology from object-oriented programming, Geometry is the **base** class, and Foci and Measurements are **derived** classes.
-The Geometry plugin has operations common to all items on the "Positions" sheet: the name of the sheet, the name of the column used to distinguish foci from the other items, and the $x$ and $y$ locations of the data.
 
-Foci and Measurements have operations specific to those types of data:
+The Geometry plugin, named `[geometry]` in the config file, has options common to all items on the "Positions" sheet: the name of the sheet, the name of the column used to distinguish foci from the other items, and the $x$ and $y$ locations of the data.
 
-- foci are saved an initial data frame that will be used as input to the linearization algorithm
+If your data set has the default values for all of these options you can leave this section out of your config file.
 
-- measurement points are saved in a data frame, and then another frame, holding line segments, is built by connecting adjacent measurements
+#### `geometry.foci` and `geometry.measurements`
+
+The Foci and Measurements plugins have options specific to those types of data.
+
+If `[geometry.foci]` is included the script will load the foci and save them in a data frame that can be accessed by other plugins.
+
+If `[geometry.measurements]` is included the script will fetch the measurement points and save them in a data frame.  It also constructs another data frame to hold line segments by connecting adjacent measurements.
+
+#### Linearization
+
+If the Measurements plugin is included in the configuration file the script will automatically run the linearization algorithm after the plugin creates the frame with line segments.
+
+Note that linearization requires locations of foci, which means that if a workflow includes Measurements it must also include Foci.
 
 If a project works with foci the configuruation needs to include both the Geometry and Foci plugins.
 If Measurements plugin is included in the configuration the linearization algorithm will be called.
 
-The final result computed by the Geometry plugins will be a data frame that is indexed by the names of foci and with columns for the $x$ and $y$ locations and other attributes of the foci.
-
-As the remaining plugins are executed they will columns to the table.
 
 ### Join
 

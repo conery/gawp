@@ -68,8 +68,7 @@ def run_workflow(fn):
     xls_file = open_spreadsheet(fn)
     plugins.io.reset_output()
     if plugins.geometry:
-        plugins.geometry.apply(xls_file)
-        cols = plugins.geometry.linearize()
+        cols = plugins.geometry.apply(xls_file)
         plugins.io.add_columns(cols)
     for p in [plugins.join, plugins.group]:
         if p is not None:

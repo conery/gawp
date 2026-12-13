@@ -29,6 +29,8 @@ nav:
   - "Installation":
     - install.md
   - "Tutorials":
+    - "TOML":
+      - "Introduction to TOML": tutorial_toml.md
     - "Command Line":
       - "Introduction": tutorial_cli.md
       - "The gawp Command": tutorial_cli_command.md

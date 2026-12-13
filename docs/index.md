@@ -27,7 +27,7 @@ The sidebar to the left shows the major sections of the documentation.
 
 - **Installation** explains how to install GAWP using pip (Python's package installer)
 
-- There are **Tutorials** for running GAWP from the command line or in a Jupyter notebook
+- There are **Tutorials** for running GAWP from the command line or in a Jupyter notebook; before starting a tutorial be sure to read [Introduction to TOML](tutorial_toml.md) since TOML is used in both environments 
 
 - **Overview** describes how to configure a notebook or script and how to use plugins
 

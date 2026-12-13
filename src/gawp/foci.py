@@ -26,6 +26,11 @@ class Foci(GeoBase):
     def defaults():
         return Plugin.defaults("geometry.foci", Foci.fields)
 
+    def _config(self):
+        return {p: getattr(self,p) for p in self.fields | GeoBase.fields}
+
+    config = property(_config)
+
     def apply(self, xls):
         '''
         Fetch the position sheet from the XLS file, get the locations of foci,

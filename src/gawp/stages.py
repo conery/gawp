@@ -35,6 +35,11 @@ class Stages(Plugin):
     def defaults():
         return Plugin.defaults("stages", Stages.fields)    
 
+    def _config(self):
+        return {p: getattr(self,p) for p in self.fields}
+
+    config = property(_config)
+
     def read_stage_boundaries(self):
         """
         The IDs of the measurements that mark the starts of meiotic stages are all

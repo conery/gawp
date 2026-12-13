@@ -161,7 +161,7 @@ class Geometry:
         '''
 
         # define a list of names of columns to include in the result frame
-        output_cols = ['uid','seg_name','point','head','tail','distance','loc','orientation','pathlen','pathseg']
+        output_cols = ['uid','seg_name','point','head','tail','orientation','distance','loc','pathlen','pathseg']
 
         # find the row number with the minimum distance for each cell
         locs = df.groupby('uid')[['distance']].idxmin()

@@ -64,7 +64,7 @@ def run_workflow(fn):
     Returns:
         a Pandas data frame with the linearized germline
     '''
-    logging.info(f'[bold blue]Linearizing {fn.stem}')
+    logging.info(f'[bold blue]Linearizing {fn}')
     xls_file = open_spreadsheet(fn)
     plugins.io.reset_output()
     if plugins.geometry:

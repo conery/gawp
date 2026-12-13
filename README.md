@@ -74,7 +74,7 @@ GAWP makes extensive use of several data science libraries:
 
 * the notebooks use [Bokeh](https://docs.bokeh.org/en/latest/index.html#) for visualizing results
 
-The "GAWP Gremlin" graphic is from Magnific (<a href="https://www.magnific.com/free-vector/cartoon-cute-monster-set-funny-fantastic-creatures-with-angry-happy-surprised-emotions_2238482.htm">Image by vectorpouch on Magnific</a>)
+The "germline gremlin" logo is from Magnific (<a href="https://www.magnific.com/free-vector/cartoon-cute-monster-set-funny-fantastic-creatures-with-angry-happy-surprised-emotions_2238482.htm">Image by vectorpouch on Magnific</a>)
 
 ## Copyright
 

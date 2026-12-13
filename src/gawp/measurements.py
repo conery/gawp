@@ -25,6 +25,11 @@ class Measurements(GeoBase):
     def defaults():
         return Plugin.defaults("geometry.measurements", Measurements.fields)
 
+    def _config(self):
+        return {p: getattr(self,p) for p in self.fields | GeoBase.fields}
+
+    config = property(_config)
+    
     def apply(self, xls):
         '''
         Extract the measurement locations from the Position sheet in.

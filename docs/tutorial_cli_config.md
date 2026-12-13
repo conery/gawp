@@ -30,8 +30,8 @@ pdk.293  POINT (21.258 112.538)
 !!! info "Section Names Define Plugins"
     The important message to take away from this part of the tutorial is that `gawp` will run only the plugins that appear as section headers in the configuration file.
 
-Let's add another step to the workflow.
-Add the following lines:
+Let's add the linearization algorithm to the workflow.
+The linearization algorithm needs to know the locations of line segments so we have to add the Measurements plugin:
 
 ```
 [geometry.measurements]
@@ -44,8 +44,12 @@ The lines below the section heading specify options for the plugin.
 Options are lines that look like Python assignment statements: they have a setting name, an equal sign, and a value.
 In this example we're telling the Measurements plugin that measurements are found on a sheet named Position, and to look in the Category column for rows that have "MeasurementPoint" in that column.
 
-The upated workflow has two steps:  read the foci and read the measurement points.
-When measurement points are included `gawp` will make line segments from the points and run the linearization algorithm to map foci to line segments.
+Those two plugins read the locations of foci and measurements.
+To run the linearization algorithm we need to add another plugin:
+
+```
+[geometry.linearize]
+```
 
 Save the modified configuration and run the script again:
 

@@ -19,7 +19,8 @@ gawp_demo
 │   ├── herm_7.xlsx
 │   └── herm_9.xlsx
 ├── gawp.toml               # project configuration file
-└── meiotic_stages.xlsx     # stage breaks
+├── meiotic_stages.xlsx     # spreadsheet with meotic stage definitions
+└── tutorial.ipynb          # tutorial for running GAWP in Jupyter
 ```
 
 Throughout the rest of the tutorial we'll assume you will be running `gawp` from this folder.

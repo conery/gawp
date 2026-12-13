@@ -35,10 +35,13 @@ y_coord = 'Position Y'
 index = ['Surpass Object','ID']
 
 [geometry.measurements]
+
+[geometry.linearize]
 ```
 
 The `geometry` section tells GAWP which sheet has position data and which columns on that sheet have the coordinates of foci and other objects.
 The `geometry.foci` and `geometry.measurements` sections tell GAWP to install these plugins and use the default settings for Measurements.
+The `geometry.linearize` section tells GAWP to run the linearization algorithm.
 
 ### Configuring Join and Group Plugins
 

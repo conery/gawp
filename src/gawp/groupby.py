@@ -14,7 +14,7 @@ from .plugin import Plugin, plugins
 class GroupSheet:
 
     fields = {
-        'sheet': '',
+        'sheet_name': '',
         'column': '',
         'category_column': '',
         'category': '',
@@ -29,16 +29,20 @@ class GroupSheet:
             dct = tomllib.loads(toml)
             kwargs = dct['join']
         Plugin.__init__(self,GroupSheet.fields,kwargs)
-        for field in ['sheet','column','group','aggregation_function','aggregation_name']:
+        for field in ['sheet_name','column','group','aggregation_function','aggregation_name']:
             assert getattr(self,field), '[group] section is missing a {field} value'
         try:
             for field in ['category_column','category','index']:
                 if getattr(self,field) == '':
                     setattr(self,field,getattr(plugins.geometry.foci,field))
-                    logging.debug(f'group.{self.sheet}.{field} set to default: {getattr(self,field)}')
+                    logging.debug(f'group.{self.sheet_name}.{field} set to default: {getattr(self,field)}')
         except AttributeError as err:
-            logging.error(f'Group plugin for "{self.sheet}" expecting {field} attribute from geometry.foci')
+            logging.error(f'Group plugin for "{self.sheet_name}" expecting {field} attribute from geometry.foci')
  
+    def _config(self):
+        return {p: getattr(self,p) for p in self.fields}
+
+    config = property(_config)
 
 class Group(Plugin):
 
@@ -66,7 +70,7 @@ class Group(Plugin):
         def fetch_rows(category):
             return fetch_sheet(
                 f = xls,
-                name = obj.sheet,
+                name = obj.sheet_name,
                 id_cols = obj.index,
                 filter = [obj.category_column, category]
             )

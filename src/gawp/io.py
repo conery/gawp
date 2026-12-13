@@ -35,6 +35,11 @@ class IO(Plugin):
     def defaults():
         return Plugin.defaults("io", IO.fields)
 
+    def _config(self):
+        return {p: getattr(self,p) for p in self.fields}
+
+    config = property(_config)
+
     def get_spreadsheet_names(self, args=None):
         '''
         Return a list of names of spreasheets with Imaris data.

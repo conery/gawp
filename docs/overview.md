@@ -6,10 +6,10 @@ GAWP is organized as a set of **plugin modules** that carry out individual steps
 | -- | -- | -- |
 | IO | `gawp.io` | Opens spreadsheets, extracts data from sheets |
 | Geometry | `gawp.geometry` | Computes distances between points and line segments |
-| Foci | `gawp.geometry.foci` | Reads positions of foci |
-| Measurements | `gawp.geometry.measurements` | Reads measurement points, uses them to create line segments |
+| Foci | `gawp.foci` | Reads positions of foci |
+| Measurements | `gawp.measurements` | Reads measurement points, uses them to create line segments |
 | Join | `gawp.join` | Copies data from Volume, Sphericity, and other sheets |
-| Group | `gawp.group` | Summarizes Intensity data to create counts |
+| Group | `gawp.groupby` | Summarizes Intensity data to create counts |
 | Stages | `gawp.stages` | Assigns meiotic stage names to foci |
 
 Each application decides which of these plugins to install.
@@ -31,37 +31,26 @@ But notebooks and scripts have different requirements.
 GAWP's `io` module supports both of these use cases. The **plugin named IO** is used by command line applications to manage interactions with multiple spreadsheets. The module also defines **standalone functions**, such as `parse_spreadsheet`, that can be called from notebooks.
 Not surprisingly, the plugin calls the standalone functions -- it's goal is to automate the workflow by calling these functions automatically for every spreadsheet the user wants to analyze.
 
-### Geometry, Foci, and Measurements
+### Geometry
 
 The locations of foci, measurements, and other items are typically saved on the "Positions" sheet of spreadsheets exported by Imaris.
 GAWP's Geometry plugins read and organize this data.
+The Geometry plugin is also where the linearization algorithm is implemented.
 
 The final result computed by the Geometry plugins will be a data frame that is indexed by the names of foci and with columns for the $x$ and $y$ locations and other attributes of the foci.
 
-#### `geometry`
+#### Foci and Measurements
 
-To use some terminology from object-oriented programming, Geometry is the **base** class, and Foci and Measurements are **derived** classes.
+To use some terminology from object-oriented programming, Geometry is the **base** class, and Foci and Measurements are **derived** classes that read data from the positions sheet.
 
-The Geometry plugin, named `[geometry]` in the config file, has options common to all items on the "Positions" sheet: the name of the sheet, the name of the column used to distinguish foci from the other items, and the $x$ and $y$ locations of the data.
-
-If your data set has the default values for all of these options you can leave this section out of your config file.
-
-#### `geometry.foci` and `geometry.measurements`
-
+The Geometry plugin has options common to all items on the "Positions" sheet: the name of the sheet, the name of the column used to distinguish foci from the other items, and the $x$ and $y$ locations of the data.
 The Foci and Measurements plugins have options specific to those types of data.
 
-If `[geometry.foci]` is included the script will load the foci and save them in a data frame that can be accessed by other plugins.
+The Foci plugin is required for all workflows.
+It loads the foci and saves them in a data frame that can be accessed by other plugins.
 
-If `[geometry.measurements]` is included the script will fetch the measurement points and save them in a data frame.  It also constructs another data frame to hold line segments by connecting adjacent measurements.
-
-#### Linearization
-
-If the Measurements plugin is included in the configuration file the script will automatically run the linearization algorithm after the plugin creates the frame with line segments.
-
-Note that linearization requires locations of foci, which means that if a workflow includes Measurements it must also include Foci.
-
-If a project works with foci the configuruation needs to include both the Geometry and Foci plugins.
-If Measurements plugin is included in the configuration the linearization algorithm will be called.
+The Measurements plugin is optional.
+If it is included the script will fetch the measurement points and save them in a data frame.  It will also construct another data frame to hold line segments by connecting adjacent measurements.
 
 
 ### Join

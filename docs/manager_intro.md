@@ -23,9 +23,14 @@ after the setup.
 
 ## Running Plugins
 
-To execute the part of the workflow defined by a plugin call one or more methods defined in the plugin's module.
-For example, the Geometry plugin has a method named `apply`.
-It reads the positions of the foci and (if Measurements is installed) the positions of the measurement points, saving them in data frames that can be accessed later.
+To execute the part of the workflow defined by a plugin call the plugin's `apply` method.
+The method carries out all of the steps defined by the plugin and saves the result in a Pandas dataframe stored inside the plugin.
+
+Here is an example.
+After opening a spredsheet file we can pass it to the `apply` method in the Geometry plugin.
+The plugin reads the positions of the foci and saves them in a frame named `position_frame`.
+If the Measurements plugin is installed `apply` will also read those positions, and the resulting line segments will be saved in a frame named `segment_frame`.
+
 
 <img src="../images/plugin_manager_geo_example.png" style="zoom:80%" />
 
@@ -40,13 +45,8 @@ For more details see the complete documentation at [Plugin Manager](manager.md).
 
     Saves the results in `plugins.geometry.position_frame` and `plugins.geometry.measurement_frame`.
 
-`plugins.geometry.linearize()`
-
-:   Execute the linearization algorithm.  Returns a Pandas DataFrame, indexd by data
-    point ID, containing the name of the closest line segment and coordinates of
-    the where a line from the point intersects the segment.  
-    
-    The data frame is also saved as `plugins.geometry.linearized_frame`.
+    If the Linearize plugin is installed the linearization algorithm is called and the
+    results are saved in `plugins.geometry.linearized_frame`.
 
 ### Join
 

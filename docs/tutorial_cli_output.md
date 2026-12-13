@@ -1,13 +1,5 @@
 ## Output Files
 
-The steps we've worked through so far in this tutorial follow a process we recommend each time you need to create a new GAWP workflow:
-
-- start with a minimal configuration
-
-- run `gawp` in with the `--preview` option on one or two data files to make sure you're getting the columns you expect
-
-- add new stages one at a time and test the results on the same data files
-
 In previous sections we assembled a workflow that does the linearization steps and adds columns from other sheets, and configured the workflow to apply these steps to every spreadsheet in a folder.
 
 The last step is to save the results to output files.

@@ -141,16 +141,20 @@
             <div class="section" itemprop="articleBody">
               
                 <h2 id="the-configuration-file">The Configuration File</h2>
+<blockquote>
+<p><em>If you haven't done so already you should read the <a href="../tutorial_toml/">Introduction to TOML</a> section of the tutorial before proceeding with this page.</em></p>
+</blockquote>
 <p>GAWP configurations use a file format named TOML.
 TOML files are plain text and can be opened with any text editor.
 Go ahead and open <code>gawp.toml</code> now.</p>
 <p>Our intial configuration file has just one line:</p>
 <pre><code>[geometry.foci]
 </code></pre>
-<p>That line is a <strong>section header</strong>.
-It has the name of a plugin enclosed in square brackets.</p>
-<p>The fact that there is only one plugin name in this configuration file means <code>gawp</code> will execute only this one step when we run it.
-The plugin fetches the locations of foci from the Position sheet; a workflow that consists of just this step will simply read the positions and write them to the output file:</p>
+<p>That line is a <strong>subsection header</strong>.
+In a GAWP configuration subsection headers are the names of plugins, so our first workflow will execute only this one step when we run it.
+There are no option specifications, so the workflow will use all of the default values for this plugin.</p>
+<p><code>geometry.foci</code> fetches the locations of foci from the Position sheet.
+A workflow that consists of just this step will simply read the positions and write them to the output file:</p>
 <pre><code>$ gawp --log quiet run --preview --file data/herm_5.xlsx
 Preview for herm_5:
                           point
@@ -160,23 +164,12 @@ pdk.174   POINT (1.258 138.006)
 pdk.293  POINT (21.258 112.538)
 ...
 </code></pre>
-<div class="admonition info">
-<p class="admonition-title">Section Names Define Plugins</p>
-<p>The important message to take away from this part of the tutorial is that <code>gawp</code> will run only the plugins that appear as section headers in the configuration file.</p>
-</div>
 <p>Let's add the linearization algorithm to the workflow.
-The linearization algorithm needs to know the locations of line segments so we have to add the Measurements plugin:</p>
-<pre><code>[geometry.measurements]
-sheet_name = 'Position'
-category_column = 'Category'
-category = 'MeasurementPoint'
-</code></pre>
-<p>The lines below the section heading specify options for the plugin.
-Options are lines that look like Python assignment statements: they have a setting name, an equal sign, and a value.
-In this example we're telling the Measurements plugin that measurements are found on a sheet named Position, and to look in the Category column for rows that have "MeasurementPoint" in that column.</p>
-<p>Those two plugins read the locations of foci and measurements.
-To run the linearization algorithm we need to add another plugin:</p>
-<pre><code>[geometry.linearize]
+The linearization algorithm needs to know the locations of line segments so we have to add <code>geometry.measurements</code> as well.
+The updated configuratin file should look like this:</p>
+<pre><code>[geometry.foci]
+[geometry.measurements]
+[geometry.linearize]
 </code></pre>
 <p>Save the modified configuration and run the script again:</p>
 <pre><code>$ gawp --log quiet run --preview --file data/herm_5.xlsx
@@ -189,11 +182,7 @@ pdk.174       AB   POINT (1.258 138.006)  POINT (38.501 141.542)  POINT (39.457 
 ...
 </code></pre>
 <p>The column named <code>point</code> was there in the previous output.
-In the new output the Measurement plugin added <code>seg_name</code> and all the other columns that are the result of mapping the points to line segments.</p>
-<h3 id="default-settings">Default Settings</h3>
-<p>You probably noticed the original configuration file did not include options for the <code>[geometry.foci]</code> section.
-That plugin also has several options, but since the configuration file did not include them the plugin used the default values.</p>
-<p>All of the available plugins are shown in the Plugins section in the sidebar, and a complete list of options and their default values are included in the descriptions of the plugins.</p>
+In the new output the <code>geometry.measurements</code> added <code>seg_name</code> and all the other columns that are the result of mapping the points to line segments.</p>
               
             </div>
           </div><footer>

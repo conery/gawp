@@ -166,7 +166,7 @@ pdk.148       IJ     POINT (54.723 37.05)    POINT (63.489 49.701)    POINT (49.
 pdk.149       IJ    POINT (58.296 33.857)    POINT (63.489 49.701)    POINT (49.47 41.754)  11.222490 ...
 ...
 </code></pre>
-<p>Another way to tell <code>gawp</code> where to find the input files is to add an IO plugin to the configuration file and to define the file names in the <code>spreadsheet</code> option.</p>
+<p>Another way to tell <code>gawp</code> where to find the input files is to add an IO section to the configuration file and to define the file names in the <code>spreadsheet</code> option.</p>
 <p>Open <code>gawp.config</code> with your editor and add this section:</p>
 <pre><code>[io]
 spreadsheets = 'data/*.xlsx'
@@ -176,8 +176,8 @@ This "minimal" command will get the input file names from <code>gawp.toml</code>
 <pre><code>$ gawp run --preview
 </code></pre>
 <h3 id="command-line-takes-precedence">Command Line Takes Precedence</h3>
-<p>If a configuration file defines spreadsheet names in an IO plugin and there is a <code>--file</code> option in the command the name(s) on the command line are used.</p>
-<p>On a related note, if there is no IO plugin and the command does not have a <code>--file</code> option the script will print an error message since it doesn't know where to find input files.</p>
+<p>If a configuration file defines spreadsheet names in an IO section and there is a <code>--file</code> option in the command the name(s) on the command line are used.</p>
+<p>On a related note, if there is no IO section and the command does not have a <code>--file</code> option the script will print an error message since it doesn't know where to find input files.</p>
               
             </div>
           </div><footer>

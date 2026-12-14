@@ -53,6 +53,12 @@
               </ul>
               <p class="caption"><span class="caption-text">Tutorials</span></p>
               <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" >TOML</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_toml/">Introduction to TOML</a>
+                </li>
+    </ul>
+                  </li>
                   <li class="toctree-l1 current"><a class="reference internal current" >Command Line</a>
     <ul class="current">
                 <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli/">Introduction</a>
@@ -75,7 +81,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" >Jupyter Notebook</a>
     <ul>
-                <li class="toctree-l2"><a class="reference internal" href="../tutorial_jupyter/">Use GAWP in a Jupyter Notebook</a>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_jupyter/">Using GAWP in a Jupyter Notebook</a>
                 </li>
     </ul>
                   </li>
@@ -135,18 +141,6 @@
             <div class="section" itemprop="articleBody">
               
                 <h2 id="output-files">Output Files</h2>
-<p>The steps we've worked through so far in this tutorial follow a process we recommend each time you need to create a new GAWP workflow:</p>
-<ul>
-<li>
-<p>start with a minimal configuration</p>
-</li>
-<li>
-<p>run <code>gawp</code> in with the <code>--preview</code> option on one or two data files to make sure you're getting the columns you expect</p>
-</li>
-<li>
-<p>add new stages one at a time and test the results on the same data files</p>
-</li>
-</ul>
 <p>In previous sections we assembled a workflow that does the linearization steps and adds columns from other sheets, and configured the workflow to apply these steps to every spreadsheet in a folder.</p>
 <p>The last step is to save the results to output files.
 For this, all we need to do is add a couple of new lines to the configuration section for the IO plugin:</p>

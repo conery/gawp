@@ -53,6 +53,12 @@
               </ul>
               <p class="caption"><span class="caption-text">Tutorials</span></p>
               <ul>
+                  <li class="toctree-l1"><a class="reference internal" >TOML</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_toml/">Introduction to TOML</a>
+                </li>
+    </ul>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" >Command Line</a>
     <ul>
                 <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli/">Introduction</a>
@@ -73,7 +79,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" >Jupyter Notebook</a>
     <ul>
-                <li class="toctree-l2"><a class="reference internal" href="../tutorial_jupyter/">Use GAWP in a Jupyter Notebook</a>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_jupyter/">Using GAWP in a Jupyter Notebook</a>
                 </li>
     </ul>
                   </li>
@@ -173,9 +179,12 @@ y_coord = 'Position Y'
 index = ['Surpass Object','ID']
 
 [geometry.measurements]
+
+[geometry.linearize]
 </code></pre>
 <p>The <code>geometry</code> section tells GAWP which sheet has position data and which columns on that sheet have the coordinates of foci and other objects.
-The <code>geometry.foci</code> and <code>geometry.measurements</code> sections tell GAWP to install these plugins and use the default settings for Measurements.</p>
+The <code>geometry.foci</code> and <code>geometry.measurements</code> sections tell GAWP to install these plugins and use the default settings for Measurements.
+The <code>geometry.linearize</code> section tells GAWP to run the linearization algorithm.</p>
 <h3 id="configuring-join-and-group-plugins">Configuring Join and Group Plugins</h3>
 <p>Because a project might want to copy or group data from several different sheets the syntax for the section header is slightly different and there can be multiple sections in the configuration.</p>
 <p>To add a Join or Group plugin to a project, write the word <code>join</code> or <code>group</code>, a period, and then a name.

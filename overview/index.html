@@ -53,6 +53,12 @@
               </ul>
               <p class="caption"><span class="caption-text">Tutorials</span></p>
               <ul>
+                  <li class="toctree-l1"><a class="reference internal" >TOML</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_toml/">Introduction to TOML</a>
+                </li>
+    </ul>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" >Command Line</a>
     <ul>
                 <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli/">Introduction</a>
@@ -73,7 +79,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" >Jupyter Notebook</a>
     <ul>
-                <li class="toctree-l2"><a class="reference internal" href="../tutorial_jupyter/">Use GAWP in a Jupyter Notebook</a>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_jupyter/">Using GAWP in a Jupyter Notebook</a>
                 </li>
     </ul>
                   </li>
@@ -156,12 +162,12 @@
 </tr>
 <tr>
 <td>Foci</td>
-<td><code>gawp.geometry.foci</code></td>
+<td><code>gawp.foci</code></td>
 <td>Reads positions of foci</td>
 </tr>
 <tr>
 <td>Measurements</td>
-<td><code>gawp.geometry.measurements</code></td>
+<td><code>gawp.measurements</code></td>
 <td>Reads measurement points, uses them to create line segments</td>
 </tr>
 <tr>
@@ -171,7 +177,7 @@
 </tr>
 <tr>
 <td>Group</td>
-<td><code>gawp.group</code></td>
+<td><code>gawp.groupby</code></td>
 <td>Summarizes Intensity data to create counts</td>
 </tr>
 <tr>
@@ -199,24 +205,19 @@ But notebooks and scripts have different requirements.</p>
 </ul>
 <p>GAWP's <code>io</code> module supports both of these use cases. The <strong>plugin named IO</strong> is used by command line applications to manage interactions with multiple spreadsheets. The module also defines <strong>standalone functions</strong>, such as <code>parse_spreadsheet</code>, that can be called from notebooks.
 Not surprisingly, the plugin calls the standalone functions -- it's goal is to automate the workflow by calling these functions automatically for every spreadsheet the user wants to analyze.</p>
-<h3 id="geometry-foci-and-measurements">Geometry, Foci, and Measurements</h3>
+<h3 id="geometry">Geometry</h3>
 <p>The locations of foci, measurements, and other items are typically saved on the "Positions" sheet of spreadsheets exported by Imaris.
-GAWP's Geometry plugin reads and organizes this data.</p>
-<p>To use some terminology from object-oriented programming, Geometry is the <strong>base</strong> class, and Foci and Measurements are <strong>derived</strong> classes.
-The Geometry plugin has operations common to all items on the "Positions" sheet: the name of the sheet, the name of the column used to distinguish foci from the other items, and the <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> locations of the data.</p>
-<p>Foci and Measurements have operations specific to those types of data:</p>
-<ul>
-<li>
-<p>foci are saved an initial data frame that will be used as input to the linearization algorithm</p>
-</li>
-<li>
-<p>measurement points are saved in a data frame, and then another frame, holding line segments, is built by connecting adjacent measurements</p>
-</li>
-</ul>
-<p>If a project works with foci the configuruation needs to include both the Geometry and Foci plugins.
-If Measurements plugin is included in the configuration the linearization algorithm will be called.</p>
+GAWP's Geometry plugins read and organize this data.
+The Geometry plugin is also where the linearization algorithm is implemented.</p>
 <p>The final result computed by the Geometry plugins will be a data frame that is indexed by the names of foci and with columns for the <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> locations and other attributes of the foci.</p>
-<p>As the remaining plugins are executed they will columns to the table.</p>
+<h4 id="foci-and-measurements">Foci and Measurements</h4>
+<p>To use some terminology from object-oriented programming, Geometry is the <strong>base</strong> class, and Foci and Measurements are <strong>derived</strong> classes that read data from the positions sheet.</p>
+<p>The Geometry plugin has options common to all items on the "Positions" sheet: the name of the sheet, the name of the column used to distinguish foci from the other items, and the <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> locations of the data.
+The Foci and Measurements plugins have options specific to those types of data.</p>
+<p>The Foci plugin is required for all workflows.
+It loads the foci and saves them in a data frame that can be accessed by other plugins.</p>
+<p>The Measurements plugin is optional.
+If it is included the script will fetch the measurement points and save them in a data frame.  It will also construct another data frame to hold line segments by connecting adjacent measurements.</p>
 <h3 id="join">Join</h3>
 <p>If an Imaris spreadhseet has additional data besides positions of foci this other data can be copied to the output with a Join plugin.</p>
 <p>A project might want to copy several different types of data, which means the configuration can have several different <code>join</code> sections.</p>
@@ -232,7 +233,7 @@ The result of the aggregation is added as a new column in the output frame.</p>
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../tutorial_jupyter/" class="btn btn-neutral float-left" title="Use GAWP in a Jupyter Notebook"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tutorial_jupyter/" class="btn btn-neutral float-left" title="Using GAWP in a Jupyter Notebook"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../config/" class="btn btn-neutral float-right" title="Configuring Plugins">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 

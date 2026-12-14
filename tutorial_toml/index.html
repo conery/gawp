@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Introduction to TOML - GAWP</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../css/gawp.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Introduction to TOML";
+        var mkdocs_page_input_path = "tutorial_toml.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> GAWP
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Home</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">GAWP: Germline Analysis with Pandas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../install/">Use pip to Install GAWP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" >TOML</a>
+    <ul class="current">
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Introduction to TOML</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#document-structure">Document Structure</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#options">Options</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#options-have-default-values">Options Have Default Values</a>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Command Line</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli/">Introduction</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_command/">The gawp Command</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_config/">Configuration File</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_files/">Input Files</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_join/">Joins</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_output/">Output Files</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_summary/">Review and Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Jupyter Notebook</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../tutorial_jupyter/">Using GAWP in a Jupyter Notebook</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../overview/">Define a Workflow with Plugins</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../config/">Configuring Plugins</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../manager_intro/">Using Plugins in An Application</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Plugins</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../io/">IO</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../geometry/">Geometry</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../join/">Join</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../group/">Group</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../stages/">Stages</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../manager/">Plugin Manager</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Developer</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../dev/">Documentation</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">GAWP</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Tutorials</li>
+          <li class="breadcrumb-item">TOML</li>
+      <li class="breadcrumb-item active">Introduction to TOML</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="introduction-to-toml">Introduction to TOML</h1>
+<p>GAWP uses TOML as the format for defining plugins to use in a workflow.</p>
+<blockquote>
+<p><em>TOML stands for "Tom's Obvious Minimal Language".  It's widely used in a variety of settings and as easy to use as its name implies.  Learn more at <a href="https://toml.io"><code>https://toml.io</code></a>.</em></p>
+</blockquote>
+<p>TOML specifications are written in plain text and typically saved in a file with a <code>.toml</code> extension.</p>
+<p>GAWP's command line application always reads a TOML file.  By default it looks for <code>gawp.toml</code> in the directory where the command is run, but users can override that and specify a different file.</p>
+<p>Jupyter notebooks can also load configurations from a file, but since one of the main reasons to use a notebook is for interactive experimentation it's often more convenient to write a configuration in a code cell in the noteboo.  We'll see how to do that in the notebook tutorial.</p>
+<h2 id="document-structure">Document Structure</h2>
+<p>Here is an example of a TOML specification for a GAWP workflow:</p>
+<pre><code>[io]
+spreadsheets = 'data/herm*.xlsx'
+output_dir = './output'
+
+[geometry]
+sheet_name = 'Position'
+category_column = 'Category'
+
+[geometry.foci]
+category = 'Surface'
+index = ['Surpass Object','ID']
+
+[geometry.measurements]
+category = 'MeasurementPoint'
+index = 'Name'
+</code></pre>
+<p>The lines that have names enclosed in square brackets are <strong>section headers</strong>.</p>
+<ul>
+<li>
+<p>A section header that is just a single word, like <code>io</code> or <code>geometry</code>, is a <strong>top level</strong> section</p>
+</li>
+<li>
+<p>A header that has two words separated by a period defines a <strong>subsection</strong>.  In this example <code>foci</code> and <code>measurements</code> are subsections of the top level <code>geometry</code> section.</p>
+</li>
+</ul>
+<p>The lines that look like Python assignment statements are <strong>options</strong>.</p>
+<h4 id="subsection-names-specify-plugins">Subsection Names Specify Plugins</h4>
+<p>As mentioned on the home page GAWP is organized as a set of <strong>plugins</strong>.  The plugins to use in any given workflow are specified in a TOML file.  Now we can see that the plugins that will be installed correspond to the subsection names in the document.</p>
+<p>In the example above, the workflow has just two plugins, <code>foci</code> and <code>measurements</code>.  When GAWP executes this workflow it will open a spreadheet, extract the locations of the foci and measurements, and write the locations of the foci to an output file.</p>
+<p>If we want the workflow to do anything else, <em>e.g.</em> execute the linearization algorithm to map foci to measurements, we'll have to add the plugin for that step to the configuration.  We'll see how to do so in the tutorials.</p>
+<h2 id="options">Options</h2>
+<p>Inside each section there are <strong>options</strong> on lines that look like Python assignment statements: they have an option name, an equal sign, and a value.  In most cases the values are strings, but it's possible to have numbers, lists, or other Python data types.</p>
+<h4 id="top-level-options-apply-to-all-subsections">Top Level Options Apply to All Subsections</h4>
+<p>Any options defined in a top level section define values that can be used in all subsections.</p>
+<p>In the example above, <code>sheet_name</code> is defined in the <code>geometry</code> section, so that means the two plugins in that section (<code>foci</code> and <code>measurements</code>) have options named <code>sheet_name</code> with a value of <code>"Positions"</code>.  In other words, both plugins will read their data from the sheet named "Positions" in the Imaris spreadsheet.</p>
+<h4 id="subsection-options-are-local-to-the-subsection">Subsection Options are Local to the Subsection</h4>
+<p>Options defined in a subsection are specific to that plugin.  In the example above we can see that the <code>foci</code> plugin will use rows where the "Category" column has the word "Surface" and the <code>measurements</code> plugin will use rows where "Category" is "MeasurementPoint".</p>
+<p>It is also possible to use a subsection option to override the settings in the top level section.  For example, if for some reason the measurement points are on a different sheet there could be a <code>sheet_name</code> setting under the <code>measurements</code> subsection header.</p>
+<h2 id="options-have-default-values">Options Have Default Values</h2>
+<p>Sections and subsections have many more options than the ones shown in the example above.  For example, <code>geometry</code> has options that specify which columns in the spreadsheet have the coordinates of data points:</p>
+<pre><code>x_coord = 'Position X'
+y_coord = 'Position Y'
+</code></pre>
+<p>Since these options are in the top level <code>geometry</code> section they apply to both the <code>foci</code> and <code>measurements</code> plugins.</p>
+<p>The implied option values are created automatically and used by all plugins.  When the workflow shown above is executed GAWP will read the locations of foci and measurement points from the "Position X" and "Position Y" columns.</p>
+<p>A complete list of all of the default settings and their values can be found in the Plugins section of the documentation.</p>
+<div class="admonition tip">
+<p class="admonition-title">Summary</p>
+<p>The key point in this introduction to TOML is that the plugins used in a GAWP workflow correspond to the names of <strong>subsections</strong> in the TOML file.  If we want our workflow to include a certain step we need to add a subsection with the name of that step to the TOML file.</p>
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../install/" class="btn btn-neutral float-left" title="Use pip to Install GAWP"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tutorial_cli/" class="btn btn-neutral float-right" title="Introduction">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../install/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tutorial_cli/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

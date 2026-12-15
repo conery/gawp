@@ -48,7 +48,7 @@ nav:
     - overview.md
     - config.md
     - manager_intro.md
-  - "Plugins":
+  - "Modules":
     - io.md
     - geometry.md
     - join.md

@@ -43,10 +43,14 @@ class Geometry(Plugin):
 
         if self.foci:
             self.foci.apply(xls)
+            res = self.foci.position_frame
         if self.measurements:
             self.measurements.apply(xls)
+            if self.foci is None:
+                res = self.measurements.segment_frame
         if self.linearize:
             self.linearize.apply(self.foci.position_frame, self.measurements.segment_frame)
+            res = self.linearize.linearized_frame
 
-        return self.linearize.linearized_frame if self.linearize else self.position_frame
+        return res
 

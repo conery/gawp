@@ -43,16 +43,16 @@ def autorun(args: argparse.Namespace):
 
     for fn in plugins.io.get_spreadsheet_names(args):
         res = run_workflow(fn)
-        if args.preview:
-            console.print(f'[bold green]Preview for {fn.stem}:')
-            console.print(res.head())
-        else:
-            p = plugins.io.make_output_path(fn)
-            logging.info(f'  writing {p}')
-            if res is None:
-                logging.warn(f'  empty output frame, file not written')
+        if res is not None:
+            if args.preview:
+                console.print(f'[bold green]Preview for {fn.stem}:')
+                console.print(res.head())
             else:
+                p = plugins.io.make_output_path(fn)
                 res.to_csv(p)
+                logging.info(f'  output saved in {p}')
+        else:
+            logging.warn(f'  empty output')
 
 def run_workflow(fn):
     '''

@@ -64,24 +64,6 @@ def initialize_config(text = None, fn = None):
 
         return gp
 
-        logging.debug(f'  config: geometry.foci')
-
-        if meas_opts is None:
-            mp = None
-        else:
-            mp = Measurements(**(dct|meas_opts))
-            logging.debug(f'  config: geometry.measurements')
-
-        lp = dct.pop('linearize', None)
-        if lp is None:
-            logging.debug(f'  config: no linearization')
-        else:
-            lp = True
-            logging.debug(f'  config: linearize')
-            
-
-        return Geometry(fp, mp, lp)
-
     def create_join_plugins(dct):
         sheets = []
         for name, params in dct.items():

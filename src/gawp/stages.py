@@ -22,23 +22,11 @@ class Stages(Plugin):
         'stage_names': ['PMT', 'TZ', 'PACH']
     }
 
-    def __init__(self, toml=None, **kwargs):
-        if toml:
-            dct = tomllib.loads(toml)
-            kwargs = dct['stages']
-        super().__init__(Stages.fields,kwargs)
+    def __init__(self, **kwargs):
+        super().__init__(self.fields,kwargs)
         assert self.file, '[stages] section of configuration is missing the file name'
         self.boundaries = None
         self.stage_frame = None
-
-    @staticmethod
-    def defaults():
-        return Plugin.defaults("stages", Stages.fields)    
-
-    def _config(self):
-        return {p: getattr(self,p) for p in self.fields}
-
-    config = property(_config)
 
     def read_stage_boundaries(self):
         """

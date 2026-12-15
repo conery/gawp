@@ -33,7 +33,10 @@
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
           <a href=".." class="icon icon-home"> GAWP
-        </a><div role="search">
+        </a>
+        <div class="version">
+          0.2.2
+        </div><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
   </form>
@@ -90,7 +93,11 @@
                   </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Configuring Plugins</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#toml">TOML</a>
+    <li class="toctree-l2"><a class="reference internal" href="#toml-file-organization">TOML File Organization</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#plugins-are-defined-by-subsections">Plugins Are Defined by Subsections</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#configuration-sections">Configuration Sections</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#configuration-cells-in-jupyter-notebooks">Configuration Cells in Jupyter Notebooks</a>
     </li>
@@ -101,7 +108,7 @@
                   <li class="toctree-l1"><a class="reference internal" href="../manager_intro/">Using Plugins in An Application</a>
                   </li>
               </ul>
-              <p class="caption"><span class="caption-text">Plugins</span></p>
+              <p class="caption"><span class="caption-text">Modules</span></p>
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../io/">IO</a>
                   </li>
@@ -146,106 +153,222 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="configuring-plugins">Configuring Plugins</h1>
-<p>At the beginning of each session, either in one of the first few code cells in a notebook or when initializing a command line script, GAWP will read a <strong>configuration</strong> that specifies which plugins to use.</p>
-<h2 id="toml">TOML</h2>
-<p>Configurations are written in a simple language named <a href="https://toml.io">TOML</a>.
-A configuration is divided into <strong>sections</strong>.
-A section begins with a header that has the section name enclosed in brackets.
-Below that are the specifications, which look like Python assignment statements: an option name, an equal sign, and the value for that option.
-Values can be integers, strings, or lists.</p>
-<p>In a GAWP configuration <strong>section headers are plugin names</strong>.</p>
-<ul>
-<li>
-<p>to include a plugin in your workflow, add a section with that name to your configuration</p>
-</li>
-<li>
-<p>some plugins have required settings, and these need to be included in that section</p>
-</li>
-<li>
-<p>other settings are optional; if you leave them out GAWP will use the default value for that setting.</p>
-</li>
-</ul>
-<p>An important point to remember:  <strong>if you want to use a plugin it must appear in the configuration</strong>.
-You might be happy to use the default value for all the options, in which case there will be no settings in that section, but you still need to include the section header.</p>
-<p>Here is a simple example of a GAWP configuration written in TOML.
-This workflow will use Geometry and both of its submodules, Foci and Measurements, to linearize a germline.</p>
-<pre><code>[geometry]
+<p>GAWP configurations are written in a simple language named TOML.</p>
+<blockquote>
+<p><em>TOML stands for "Tom's Obvious Minimal Language".  It's widely used in a variety of settings and as easy to use as its name implies.  Learn more at <a href="https://toml.io"><code>https://toml.io</code></a>.</em></p>
+</blockquote>
+<h2 id="toml-file-organization">TOML File Organization</h2>
+<p>TOML files are plain text documents that can be opened and edited by any text editor.</p>
+<h3 id="sections">Sections</h3>
+<p>A configuration has <strong>sections</strong> that begin with a section name enclosed in brackets.
+Below the section header are specifications of options that apply to that section.</p>
+<p>Here is an simple example:</p>
+<pre><code>[io]
+spreadsheets = 'data/herm_5.xlsx'
+
+[geometry]
 sheet_name = 'Position'
-category_column = 'Category'
-x_coord = 'Position X'
-y_coord = 'Position Y'
-
-[geometry.foci]
-index = ['Surpass Object','ID']
-
-[geometry.measurements]
-
-[geometry.linearize]
-</code></pre>
-<p>The <code>geometry</code> section tells GAWP which sheet has position data and which columns on that sheet have the coordinates of foci and other objects.
-The <code>geometry.foci</code> and <code>geometry.measurements</code> sections tell GAWP to install these plugins and use the default settings for Measurements.
-The <code>geometry.linearize</code> section tells GAWP to run the linearization algorithm.</p>
-<h3 id="configuring-join-and-group-plugins">Configuring Join and Group Plugins</h3>
-<p>Because a project might want to copy or group data from several different sheets the syntax for the section header is slightly different and there can be multiple sections in the configuration.</p>
-<p>To add a Join or Group plugin to a project, write the word <code>join</code> or <code>group</code>, a period, and then a name.
-The name of the sheet and the name of the column on that sheet must be specified.
-By default the Join and Group plugins expect to see the same ID columns that were used for Geometry, but it they are different the names to use instead can be specified as well.</p>
-<p>In this example a project wants to copy volume and sphericity data to the output.</p>
-<pre><code>[join.volume]
-sheet = 'Volume'
-column = 'Volume'
-
-[join.sphericity]
-sheet = 'Sphericity'
-column = 'Sphericity'
-</code></pre>
-<h2 id="configuration-cells-in-jupyter-notebooks">Configuration Cells in Jupyter Notebooks</h2>
-<p>To run GAWP from a Jupyter notebook:</p>
-<ul>
-<li>import the GAWP modules that implement the plugins</li>
-<li>create a piece of text that has the TOML specification</li>
-<li>pass that specification to the GAWP function that installs the plugins</li>
-</ul>
-<p>Here are some examples from a workflow that will use the Geometry plugin.</p>
-<h5 id="imports">Imports</h5>
-<p>The first statement imports the GAWP function that installs plugins.
-Below that are statements that import the plugins themselves.</p>
-<pre><code>from gawp.config import initialize_config
-from gawp.geometry import Geometry
-from gawp.foci import Foci
 ...
 </code></pre>
-<h5 id="toml-string">TOML String</h5>
-<p>This statement defines a string named <code>GAWP_CONFIG</code> using Python's "triple-quoted string" syntax, which lets us create strings that span multiple lines:</p>
-<pre><code>GAWP_CONFIG = '''
+<p>The document has two sections, one for settings for the IO module and one for settings for the Geometry module.</p>
+<p>The options in each section are basically Python assignment statements, with an option name, an equal sign, and the value for that option. Values can be integers, strings, or lists.</p>
+<h3 id="subsections">Subsections</h3>
+<p>A section can have one or more <strong>subsections</strong>.
+Subsection names have two parts:  the name of the enclosing section, a period, and the name of the subsection.</p>
+<p>Here is the example above with a two subsections added under <code>geometry</code>:</p>
+<pre><code>[io]
+spreadsheets = 'data/herm_5.xlsx'
+
 [geometry]
 sheet_name = 'Position'
 category_column = 'Category'
-x_coord = 'Position X'
-y_coord = 'Position Y'
 
 [geometry.foci]
 category = 'Surface'
 index = ['Surpass Object','ID']
+
+[geometry.measurements]
+category = 'MeasurementPoint'
+index = 'Name'
+</code></pre>
+<p>Subsections make it easier to organize options that are shared across several parts of the document:</p>
+<blockquote>
+<p><em>All options defined for a top level section also apply to its subsections.</em></p>
+</blockquote>
+<p>In this example we have a top level <code>geometry</code> section that defines values for <code>sheet_name</code> and <code>category_column</code>.
+The two subsections, <code>foci</code> and <code>measurements</code>, define values for <code>category</code> and <code>index</code> that will be used in those sectios.</p>
+<h2 id="plugins-are-defined-by-subsections">Plugins Are Defined by Subsections</h2>
+<p>The most important thing to know about GAWP configuration files is that <strong>plugins correspond to subsections.</strong></p>
+<blockquote>
+<p><em>To use a plugin in a workflow the configuration file must have a subsection that has the name of the plugin.</em></p>
+</blockquote>
+<p>Any options defined under the section heading apply to all plugins in that section, while options defined under a subsection heading apply only to that plugin.</p>
+<p>This example has two groups, one for Geometry plugins and one for Join plugins (which copy data from a specified sheet to the output frame):</p>
+<pre><code>[geometry]
+sheet_name = 'Position'             # options used by foci and measurements
+category_column = 'Category'
+...
+
+[geometry.foci]
+category = 'Surface'                # category name for foci
+...
+
+[geometry.measurements]
+category = 'MeasurementPoint'       # category name for measurements
+...
+
+[join]
+
+[join.volume]
+sheet_name = 'Volume'               # sheet name for volume data
+...
+
+[join.sphericity]
+sheet_name = 'Sphericity'           # sheet name for sphericity data
+...
+</code></pre>
+<p>In this example, the value of <code>sheet_name</code> defined in the <code>geometry</code> section will be used in both the <code>foci</code> plugin and the <code>measurements</code> plugin.  However, the <code>volume</code> and <code>sphericity</code> plugins each define their own sheet name.</p>
+<h3 id="defaults">Defaults</h3>
+<p>Every option has a default value.  If an option name does not appear in a section or subsection GAWP will use the default value.</p>
+<p>It so happens that <code>"Postion"</code> is the default value for <code>sheet_name</code> and <code>"Category"</code> is the default for <code>category_column</code> in the <code>geometry</code> plugin.
+The settings in the <code>foci</code> and <code>measurements</code> subsections are also defaults, so the configuration above can be simplified to just</p>
+<pre><code>[geometry]
+[geometry.foci]
+[geometry.measurements]
+
+[join]
+
+[join.volume]
+sheet_name = 'Volume'               # sheet name for volume data
+...
+</code></pre>
+<p>Since the top level <code>geometry</code> and <code>join</code> sections are now empty -- all plugins in those sections will use the same default values for all shared options -- we can leave out the section headers, too.  </p>
+<p>But we still need to include the subsection headers, even though all options use defaults, since we need to include the subsection header to tell GAWP to install that plugin. </p>
+<p>The new simplified configuration now has just four subsections, two of them empty:</p>
+<pre><code>[geometry.foci]
+
+[geometry.measurements]
+
+[join.volume]
+sheet_name = 'Volume'               # sheet name for volume data
+...
+
+[join.sphericity]
+sheet_name = 'Sphericity'           # sheet name for sphericity data
+...
+</code></pre>
+<h3 id="overrides">Overrides</h3>
+<p>A subsection can override settings defined in a top level section.  For example, if for some reason the measurement points are on a different sheet there could be a <code>sheet_name</code> setting under the <code>measurements</code> subsection header:</p>
+<pre><code>[geometry]
+sheet_name = 'Position'
+category_column = 'Category'
+
+[geometry.foci]
+category = 'Surface'
+index = ['Surpass Object','ID']
+
+[geometry.measurements]
+sheet_name = 'Other'
+category = 'MeasurementPoint'
+index = 'Name'
+</code></pre>
+<p>In this example the value of <code>sheet_name</code> is <code>"Position"</code> in the <code>foci</code> section but <code>"Other"</code> in <code>measurements</code>.</p>
+<h2 id="configuration-sections">Configuration Sections</h2>
+<p>Here are some notes about the sorts of things that can be put in a TOML specification for a GAWP workflow.</p>
+<p>The details about the names of plugins, their options and default settings can be found in the Modules section.</p>
+<h3 id="io">IO</h3>
+<p>There are no plugins defined in the IO module, but the module does define several functions that can be imported into a script or a notebook for batch processing of several Imaris spreadsheets.
+The <code>io</code> section of a configuration has options that are used by these functions.</p>
+<ul>
+<li>
+<p><code>spreadsheets</code> is a pattern, for example <code>"data/*.xlsx"</code>; the <code>workflow</code> module will use this pattern to open every file with a name that matches this pattern</p>
+</li>
+<li>
+<p><code>output_dir</code> is the name of a directory where output files will be written</p>
+</li>
+<li>
+<p><code>output_name</code> is a pattern used to create output file names so each output has a name that is associated with the input file name</p>
+</li>
+</ul>
+<p>See <a href="../io/">IO</a> for a complete description.</p>
+<h3 id="geometry">Geometry</h3>
+<p>The Geometry module defines three plugins:</p>
+<ul>
+<li>
+<p><code>foci</code> reads the <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> coordinates of foci</p>
+</li>
+<li>
+<p><code>measurements</code> reads coordinates of measurement points and organizes adjacent points into a sequence of line segments</p>
+</li>
+<li>
+<p><code>linearize</code> runs the linearization algorithm, mapping all foci to the closest line segment</p>
+</li>
+</ul>
+<p>Usually a configuration will include all three plugins, but there might be situations where a workflow could leave out one or more of them.</p>
+<ul>
+<li>
+<p>A workflow with <code>foci</code> only will have only the locations of the foci in its final output, matched with volume and sphericity if those plugins are also included</p>
+</li>
+<li>
+<p>A workflow with <code>measurements</code> only will save descriptions of the line segments (but Join plugins could not be included because they depend on foci locations)</p>
+</li>
+<li>
+<p>A workflow with no Geometry plugins won't have any location data, but if combined with Join plugins could be used to save the volume and sphericity of the foci</p>
+</li>
+</ul>
+<p>See <a href="../geometry/">Geometry</a> for a complete description of all plugins and their options.</p>
+<h3 id="join-and-group">Join and Group</h3>
+<p>The Join and Group modules do not define any plugins, but rather a template for creating new plugins based on names from the configuration.</p>
+<p>When a configuration has a subsection with a name like <code>join.x</code> GAWP will use the template to create and install a Join plugin named <code>x</code>.  Similarly, a heading like <code>group.x</code> will create and install a Group plugin named <code>x</code>.</p>
+<p>The new module does not have any default option settings.
+At a minimum, each of these plugin sections need <code>sheet_name</code> and <code>column</code> options (as shown in the examples above).</p>
+<p>See <a href="../join/">Join</a> and <a href="../group/">Group</a> for descriptions of what these plugins do and what their options are.</p>
+<h2 id="configuration-cells-in-jupyter-notebooks">Configuration Cells in Jupyter Notebooks</h2>
+<p>When running GAWP from a Jupyter notebook the easiest way to configure a workflow is to define a multiline string that has the TOML specification.</p>
+<p>Here is an example of how to define the workflow that uses all three Geometry plugins:</p>
+<pre><code>WF = '''
+[geometry]
+[geometry.foci]
+[geometry.measurements]
 '''
 </code></pre>
-<h5 id="install-the-plugins">Install the Plugins</h5>
-<p>Finally we pass <code>GAWP_CONFIG</code> to <code>initialize_config</code> to install the plugins:</p>
-<pre><code>initialize_config(text=GAWP_CONFIG)
+<p>Now to install the plugins import the function that configures a workflow and pass it the string:</p>
+<pre><code>from gawp.config import initialize_config
+
+initialize_config(WF)
 </code></pre>
+<p>From here you can access the installed plugins via the <a href="../manager/">plugin manager</a>.
+For example, this code cell opens an Imaris spreadsheet and then runs all of the installed Geometry plugins:</p>
+<pre><code>from gawp.io import open_spreadsheet
+from gawp.plugin import plugins
+
+xls_file = open_spreadsheet('data/herm_5.xlsx')
+df = plugins.geometry.apply(xls_file)
+</code></pre>
+<p>The next section (<a href="../manager_intro/">Using Plugins in an Application</a>) has some more examples of how to use plugins and access their results.</p>
 <h2 id="configuration-files-for-the-command-line-script">Configuration Files for the Command Line Script</h2>
-<p>Python scripts read configurations from files.
-TOML files are plain text files that can be created with any text editor.
-The filename extension is usually <code>.toml</code>.</p>
-<p><code>gawp</code>, the command line application installed by pip, looks for a file named <code>gawp.toml</code> in the directory where the script is started.
-To tell it to read a different file, include the <code>--config</code> option on the command line, for example:</p>
-<pre><code> $ gawp --config rad51.toml run
+<p>By default <code>gawp</code>, the command line application installed by pip, looks for a file named <code>gawp.toml</code> in the directory where the script is started.</p>
+<p>When you type <code>gawp run</code> in a terminal window the script will open the configuration, install the plugins, and run the full workflow.</p>
+<p>Here is an example, using the simple <code>gawp.toml</code> file sample data for the command line tutorial.
+This file has just one plugin, <code>geometry.foci</code>, so all it will do is print the locations of all the foci.</p>
+<pre><code>$ gawp --log quiet run --preview --file data/herm_5.xlsx
+Preview for herm_5:
+                          point
+
+pdk.123  POINT (19.469 128.836)
+pdk.174   POINT (1.258 138.006)
+pdk.293  POINT (21.258 112.538)
 </code></pre>
-<div class="admonition summary">
-<p class="admonition-title">Summary: Define Plugins Using TOML</p>
-<p>Call <code>initialize_config</code> at the beginning of a notebook or script.  Pass it a piece of text or the name of a file.
-The spec should have a section for each plugin to use in the workflow.</p>
-</div>
+<p>You can tell the script to use a different configuration by including the <code>--config</code> option on the command line.
+In this example we're using a configuration that has a complete set of Geometry and Join plugins:</p>
+<pre><code> $ gawp --log quiet run --preview --file data/herm_5.xlsx --config configs/full.toml
+Preview for herm_5:
+        seg_name                   point                    head                   tail orientation  ...     pathlen    pathseg   pathloc  Volume  Sphericity
+uid                                                                                                  ...                                                     
+pdk.123       AB  POINT (19.469 128.836)  POINT (38.501 141.542)  POINT (39.457 120.56)          SE  ...    0.000000  11.826586  0.049429   0.017       0.731
+pdk.174       AB   POINT (1.258 138.006)  POINT (38.501 141.542)  POINT (39.457 120.56)          SE  ...    0.000000   1.837206  0.007679   0.001       0.561
+pdk.293       BC  POINT (21.258 112.538)   POINT (39.457 120.56)  POINT (40.56 110.826)          SE  ...   21.003778   5.921892  0.112534   0.025       0.747
+</code></pre>
               
             </div>
           </div><footer>

@@ -75,7 +75,7 @@ def run_workflow(fn):
             cols = p.apply(xls_file)
             plugins.io.add_columns(cols)
     if plugins.stages:
-        cols = plugins.stages.apply(fn, plugins.geometry.linearized_frame[['seg_name']])
+        cols = plugins.stages.apply(fn, plugins.geometry.linearize.linearized_frame[['seg_name']])
         if cols is not None:
             plugins.io.add_columns(cols)
         else:

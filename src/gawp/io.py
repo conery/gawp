@@ -23,20 +23,11 @@ class IO(Plugin):
         'log': '',
     }
 
-    def __init__(self, toml=None, **kwargs):
-        if toml:
-            dct = tomllib.loads(toml)
-            kwargs = dct['io']
+    def __init__(self, **kwargs):
         super().__init__(IO.fields,kwargs)
         self.section = 'io'
         self.resolved_output_path = None
         self.output_frame = None
-
-    # def _config(self):
-    #     # return {p: getattr(self,p) for p in self.fields}
-    #     return super().config()
-
-    # config = property(Plugin.config)
 
     def get_spreadsheet_names(self, args=None):
         '''

@@ -84,16 +84,18 @@ def initialize_config(text = None, fn = None):
 
     def create_join_plugins(dct):
         sheets = []
-        for params in dct.values():
-            sheets.append(JoinSheet(**params))
-            logging.debug(f'  config: join {params}')
+        for name, params in dct.items():
+            section = 'join.' + name
+            sheets.append(JoinSheet(section, **params))
+            logging.debug(f'  config: join {name} {params}')
         return Join(sheets)
 
     def create_group_plugins(dct):
         sheets = []
-        for params in dct.values():
-            sheets.append(GroupSheet(**params))
-            logging.debug(f'  config: group {params}')
+        for name, params in dct.items():
+            section = 'group.' + name
+            sheets.append(GroupSheet(section, **params))
+            logging.debug(f'  config: group {name} {params}')
         return Group(sheets)
 
     if text is not None:

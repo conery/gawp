@@ -4,6 +4,7 @@
 
 import argparse
 import logging
+from importlib.metadata import version
 from pathlib import Path
 import sys
 
@@ -19,8 +20,12 @@ def init_cli():
     Returns:
         a Namespace object with values of the command line arguments. 
     """
-    parser = argparse.ArgumentParser()
+    gawp_version = version(Path(sys.argv[0]).name)
+    gawp_description = f"Germline Analysis with Pandas ({gawp_version})"
+
+    parser = argparse.ArgumentParser(description=gawp_description)
     parser.add_argument('--log', metavar='X', choices=['quiet','info','debug'], default='info')
+    parser.add_argument('--version', action='version', version=gawp_version)
     
     subparsers = parser.add_subparsers(title='subcommands', dest='command')
 

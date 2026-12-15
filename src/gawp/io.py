@@ -28,17 +28,15 @@ class IO(Plugin):
             dct = tomllib.loads(toml)
             kwargs = dct['io']
         super().__init__(IO.fields,kwargs)
+        self.section = 'io'
         self.resolved_output_path = None
         self.output_frame = None
 
-    @staticmethod
-    def defaults():
-        return Plugin.defaults("io", IO.fields)
+    # def _config(self):
+    #     # return {p: getattr(self,p) for p in self.fields}
+    #     return super().config()
 
-    def _config(self):
-        return {p: getattr(self,p) for p in self.fields}
-
-    config = property(_config)
+    # config = property(Plugin.config)
 
     def get_spreadsheet_names(self, args=None):
         '''

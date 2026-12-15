@@ -28,7 +28,7 @@ pdk.149       IJ    POINT (58.296 33.857)    POINT (63.489 49.701)    POINT (49.
 ...
 ```
 
-Another way to tell `gawp` where to find the input files is to add an IO plugin to the configuration file and to define the file names in the `spreadsheet` option.
+Another way to tell `gawp` where to find the input files is to add an IO section to the configuration file and to define the file names in the `spreadsheet` option.
 
 Open `gawp.config` with your editor and add this section:
 
@@ -46,6 +46,6 @@ $ gawp run --preview
 
 ### Command Line Takes Precedence
 
-If a configuration file defines spreadsheet names in an IO plugin and there is a `--file` option in the command the name(s) on the command line are used.
+If a configuration file defines spreadsheet names in an IO section and there is a `--file` option in the command the name(s) on the command line are used.
 
-On a related note, if there is no IO plugin and the command does not have a `--file` option the script will print an error message since it doesn't know where to find input files.
+On a related note, if there is no IO section and the command does not have a `--file` option the script will print an error message since it doesn't know where to find input files.

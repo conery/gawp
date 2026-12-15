@@ -14,6 +14,7 @@ from .stages import Stages
 from .geometry import Geometry
 from .foci import Foci
 from .measurements import Measurements
+from .linearize import Linearize
 from .join import Join, JoinSheet
 from .groupby import Group, GroupSheet
 
@@ -34,19 +35,37 @@ def initialize_config(text = None, fn = None):
 
     def create_geometry_plugins(dct):
         '''
-        Pull out the subsections for foci, measurements, and linearization.
-        The foci section is required.  Measuremens is requred if linearization
-        is included.
-         
-        Instantiate the subclasses and save them as members of a Geometry object.  
+        Pull out the subsections for foci, measurements, and linearization to insantiate
+        the plugins, then instantiate the top level section.
         '''
         foci_opts = dct.pop('foci', None)
-        if foci_opts is None:
-            raise ValueError("configuration: missing geometry.foci")
-        fp = Foci(**(dct|foci_opts))
+        meas_opts = dct.pop('measurements', None)
+        line_opts = dct.pop('linearize', None)
+
+        if line_opts and (foci_opts is None or meas_opts is None):
+            raise ValueError("configuration: linearization requires foci and measurements")
+
+        if bogus := [k for (k,v) in dct.items() if isinstance(v,dict)]:
+            raise ValueError(f'unknown geometry sections: {bogus}')
+
+        gp = Geometry('geometry', **dct)
+
+        if foci_opts is not None:
+            fp = Foci('geometry.foci', **(gp.config|foci_opts))
+            gp.foci = fp
+
+        if meas_opts is not None:
+            mp = Measurements('geometry.measurements', **(gp.config|meas_opts))
+            gp.measurements = mp
+
+        if line_opts is not None:
+            lp = Linearize('geometry.linearize', **(gp.config|line_opts))
+            gp.linearize = lp
+
+        return gp
+
         logging.debug(f'  config: geometry.foci')
 
-        meas_opts = dct.pop('measurements', None)
         if meas_opts is None:
             mp = None
         else:
@@ -56,14 +75,10 @@ def initialize_config(text = None, fn = None):
         lp = dct.pop('linearize', None)
         if lp is None:
             logging.debug(f'  config: no linearization')
-        elif mp is None:
-            raise ValueError("configuration: linearization requires measurements")
         else:
             lp = True
             logging.debug(f'  config: linearize')
             
-        if bogus := [k for (k,v) in dct.items() if isinstance(v,dict)]:
-            raise ValueError(f'unknown geometry sections: {bogus}')
 
         return Geometry(fp, mp, lp)
 
@@ -95,6 +110,7 @@ def initialize_config(text = None, fn = None):
     else:
         raise ValueError(f'initialize_config: specify text or file name')
 
+    plugins.reset()
     err_count = 0
     for name, fields in dct.items():
         match name:
@@ -107,13 +123,13 @@ def initialize_config(text = None, fn = None):
                 logging.error(f'no class for {name}')
                 err_count += 1
                 continue
-        plugins.add_plugin(name, obj)
+        plugins.add_module(name, obj)
         logging.info(f'config: added {name}')
 
-    # Add a default IO plugin if one was not specified
+    # Add a default IO module if one was not specified
     if plugins.io is None:
         logging.debug(f'adding default IO plugin')
-        plugins.add_plugin('io', IO())
+        plugins.add_module('io', IO())
         
     if err_count:
         raise ModuleNotFoundError(f'config file has {err_count} unknown plugin names')

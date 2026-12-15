@@ -80,6 +80,7 @@ The implied option values are created automatically and used by all plugins.  Wh
 
 A complete list of all of the default settings and their values can be found in the Plugins section of the documentation.
 
-
+!!! tip "Summary"
+    The key point in this introduction to TOML is that the plugins used in a GAWP workflow correspond to the names of **subsections** in the TOML file.  If we want our workflow to include a certain step we need to add a subsection with the name of that step to the TOML file.
 
 

@@ -3,7 +3,7 @@
 In previous sections we assembled a workflow that does the linearization steps and adds columns from other sheets, and configured the workflow to apply these steps to every spreadsheet in a folder.
 
 The last step is to save the results to output files.
-For this, all we need to do is add a couple of new lines to the configuration section for the IO plugin:
+For this, all we need to do is add a couple of new lines to the IO section of the configuration:
 
 - we need to tell GAWP where to put the output files
 

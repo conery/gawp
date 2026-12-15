@@ -51,12 +51,9 @@ column = 'Sphericity'
 index = ['Surpass Object','ID']
 ```
 
-Note how the section names have the word "join" followed by a period and another name.
-If we just used the word "join" by itself we would have two sections with the same name, but TOML doesn't allow that, so we have to add those qualifiers.
+In both of these new subsections we specify the name of the sheet in the XLS file that has the data we want to copy, the name of the column on that sheet (which just happens to be the same name), and the names of the columns to use when forming the unique identifiers.
 
-In both of these new sections we specify the name of the sheet in the XLS file that has the data we want to copy, the name of the column on that sheet (which just happens to be the same name), and the names of the columns to use when forming the unique identifiers.
-
-After you add those sections to your config file and run the script again you'll see the new columns at the end of the output:
+After you add those subsections to your config file and run the script again you'll see the new columns at the end of the output:
 
 ```
 $ gawp --log quiet run --preview

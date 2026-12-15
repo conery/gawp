@@ -30,27 +30,30 @@ class Plugin:
             slots: names and default values of all settings for this class
             args: names and values of settings requested by the user
         '''
+        self._attributes = {}
+        self._slots = slots
         for key, val in slots.items():
             x = args[key] if key in args else val
             setattr(self, key, x)
+            self._attributes[key] = x
 
-    @staticmethod
-    def defaults(name, slots):
+    def _config(self):
+        return self._attributes
+
+    config = property(_config)
+
+    def defaults(self):
         '''
         Return a string containing the default settings for a class in TOML format.
-
-        Arguments:
-            name: the name of the class
-            slots: a dictionary with names and values of default settings
         '''
         with io.StringIO() as f:
-            print(f'[{name}]', file=f)
-            for key, val in slots.items():
+            print(f'[{self.section}]', file=f)
+            for key, val in self.fields.items():
+            # for key, val in self._slots.items():
                 print(f'{key} = "{val}"', file=f)
             res = f.getvalue()
 
         return res
-
 
 class PluginManager:
     '''
@@ -61,6 +64,12 @@ class PluginManager:
     '''
 
     def __init__(self):
+        self.reset()
+
+    def reset(self):
+        '''
+        Set all groups to None
+        '''
         self.plugins = {}
         self.io = None
         self.stages = None
@@ -68,11 +77,9 @@ class PluginManager:
         self.join = None
         self.group = None
 
-    # def __getitem__(self, key):
-    #     return self.plugins.get(key)
-
-    def add_plugin(self, name, obj):
+    def add_module(self, name, obj):
         self.plugins[name] = obj
         setattr(self, name, obj)
 
 plugins = PluginManager()
+    

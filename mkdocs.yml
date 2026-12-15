@@ -3,6 +3,9 @@ site_name: GAWP
 theme:
   name: "readthedocs"
 
+extra:
+  version: 0.2.2
+
 extra_css:
   - css/gawp.css
 

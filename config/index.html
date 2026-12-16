@@ -326,25 +326,12 @@ At a minimum, each of these plugin sections need <code>sheet_name</code> and <co
 <h2 id="configuration-cells-in-jupyter-notebooks">Configuration Cells in Jupyter Notebooks</h2>
 <p>When running GAWP from a Jupyter notebook the easiest way to configure a workflow is to define a multiline string that has the TOML specification.</p>
 <p>Here is an example of how to define the workflow that uses all three Geometry plugins:</p>
-<pre><code>WF = '''
-[geometry]
-[geometry.foci]
-[geometry.measurements]
-'''
-</code></pre>
+<p><img src="../images/config_min_conf.png" style="zoom:45%" /></p>
 <p>Now to install the plugins import the function that configures a workflow and pass it the string:</p>
-<pre><code>from gawp.config import initialize_config
-
-initialize_config(WF)
-</code></pre>
+<p><img src="../images/config_install.png" style="zoom:45%" /></p>
 <p>From here you can access the installed plugins via the <a href="../manager/">plugin manager</a>.
 For example, this code cell opens an Imaris spreadsheet and then runs all of the installed Geometry plugins:</p>
-<pre><code>from gawp.io import open_spreadsheet
-from gawp.plugin import plugins
-
-xls_file = open_spreadsheet('data/herm_5.xlsx')
-df = plugins.geometry.apply(xls_file)
-</code></pre>
+<p><img src="../images/config_apply.png" style="zoom:45%" /></p>
 <p>The next section (<a href="../manager_intro/">Using Plugins in an Application</a>) has some more examples of how to use plugins and access their results.</p>
 <h2 id="configuration-files-for-the-command-line-script">Configuration Files for the Command Line Script</h2>
 <p>By default <code>gawp</code>, the command line application installed by pip, looks for a file named <code>gawp.toml</code> in the directory where the script is started.</p>

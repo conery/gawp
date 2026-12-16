@@ -172,12 +172,23 @@ If the Measurements plugin is installed <code>apply</code> will also read those 
 For more details see the complete documentation at <a href="../manager/">Plugin Manager</a>.</p>
 <h3 id="geometry">Geometry</h3>
 <dl>
+<dt><code>plugins.geometry.foci.apply(xls_file)</code></dt>
+<dd>
+<p>Read the positions of foci from an open XLS file.</p>
+<p>Saves the results in <code>plugins.geometry.foci.position_frame</code>.</p>
+</dd>
+<dt><code>plugins.geometry.foci.apply(xls_file)</code></dt>
+<dd>
+<p>Read the positions of measurement points, assemble them into line segments.</p>
+<p>Saves the results in  <code>plugins.geometry.measurements.measurement_frame</code> and <code>plugins.geometry.measurements.segment_frame</code>.</p>
+</dd>
+<dt><code>plugins.geometry.foci.apply(xls_file)</code></dt>
+<dd>
+<p>Run the linearization algorithm, save the results in <code>plugins.geometry.linearize.linearized_frame</code>.</p>
+</dd>
 <dt><code>plugins.geometry.apply(xls_file)</code></dt>
 <dd>
-<p>Read the positions of foci and (if configured) measurments from an open XLS file.</p>
-<p>Saves the results in <code>plugins.geometry.position_frame</code> and <code>plugins.geometry.measurement_frame</code>.</p>
-<p>If the Linearize plugin is installed the linearization algorithm is called and the
-results are saved in <code>plugins.geometry.linearized_frame</code>.</p>
+<p>Calls the <code>apply</code> method for all installed geometry plugins.</p>
 </dd>
 </dl>
 <h3 id="join">Join</h3>
@@ -212,7 +223,7 @@ that has the meiotic stage for each point.</p>
 <p>Note: The names of segments are in the frame created by the Geometry plugin, in a
 column named <code>seg_name</code>.  This is how the main loop in the command line application
 calls <code>stages.apply</code>:</p>
-<pre><code>plugins.stages.apply(fn, plugins.geometry.linearized_frame[['seg_name']])
+<pre><code>plugins.stages.apply(fn, plugins.geometry.linearized.linearized_frame[['seg_name']])
 </code></pre>
               
             </div>

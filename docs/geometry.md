@@ -6,161 +6,204 @@ The data used by this module is typically on a sheet named "Positions", such as 
 
 <img src="../images/geo_sheet.png" style="zoom:100%" />
 
-There are three different groupings in this sheet.
-The first set of rows (highlighted in red) have "Spot" in the Category column.
-The next group (highlighted in blue) has "Surface" in the Category column, and the last group (highlighted in green) has "MeasurementPoint".
+The first set of rows (highlighted in blue) have "Surface" in the Category column.
+The second group (highlighted in green) has "MeasurementPoint" in the Category column.
 
-For this project we want the plugin to ignore the spots, make a data point for each surface, and combine adjacent measurement points into line segments.
+For most projects we want the plugin to make a data point for each surface, combine adjacent measurement points into line segments, and use the linearization algorithm to map each point to the closest line segment.  
 
-## Plugin Configurations
+The Geometry module defines three plugins to carry out these operations.
 
-The attributes that can be assigned in the `geometry` section of the configuration are listed in this table:
+##### Foci
 
-| Attribute | Default | Note |
-| -- | -- | -- |
-| `sheet_name` | `Position` | |
-| `category_column` | `Category` | name of column with category values |
-| `x_coord` | `Position X` | |
-| `x_coord` | `Position Y` | |
+The Foci plugin, named `geometry.foci` in configuration files, extracts the rows containing locations for foci (the rows shaded in blue in the figure). It saves them in a GeoDataFrame that has one column, a Point object that has the $x$ and $y$ coordinates.  
 
-The attributes that can be specified in `geometry.foci`:
+The index in the frame is a unique ID based on concatenating the values in the "Surpass Object" and "ID" columns of the sheet (the names of the columns to use are specified in the configuration).
 
-| Attribute | Default | Note |
-| -- | -- | -- |
-| `category` | `'Surface'` | |
-| `index` | `['Surpass Object','ID']` | columns are concatenated to form data point IDs |
+An important note is the IDs in this frame will become the IDs in the final output frame and are used to combine the position data with columns from other sheets.
 
-The attributes that can be specified in `geometry.measurements`:
+##### Measurements
 
-| Attribute | Default | Note |
-| -- | -- | -- |
-| `category` | `'MeasurementPoint'` | |
-| `index` | `Name` | |
+The Measurements plugin (`geometry.measurements`) extracts the rows that have "MeasurementPoint" in the Category column.  It saves the points in a GeoDataFrame that is indexed by the measurement point name (taken from the Name column in the input sheet).
 
-**Note:** The `geometry.foci` and `geometry.measurements` sections "inherit" all of the attributes listed in the `geometry` section shown above.
-If a project has foci or measurements on different sheets or attributes in different columns those attributes can be overridden in these sections.
+The plugin then forms line segments by connecting adjacent measurement points.
+These are saved in a second GeoDataFrame, indexed by the segment name (formed by concatenating the names of the starting and ending points).
 
-#### Example
+##### Linearize
 
-The configuration section for the example uses all of the default values, so it only has to name the plugins:
+The third plugin (`geometry.linearize`) does all the calculations required to map foci to line segments.
 
-```
-[geometry]
-[geometry.foci]
-[geometry.measurements]
-```
+The plugin computes the distance from each focus point to every line segment and then selects the line segment that has the shortest distance:
 
-Here are the resulting frames after the data is read from the spreadsheet:
-
-<img src="../images/geo_frames.png" style="zoom:70%" />
-
-## Linearization Algorithm
-
-The first step in the linearization algorithm is to compute all possible distances.
-We can start this process by making a table that has every combination of data point and line segment using an operation called the "cross product".
-
-<img src="../images/geo_cross.png" style="zoom:85%" />
-
-The next steps are:
-
+- start by making the cross product of the position frame and segment frame in order to make all combinations of foci and segments (in the example data, there are 100 foci and 15 segments, so the cross product will have 1500 rows)
 - compute the distances and add them to the cross product frame.
 - group the rows by IDs
 - find the minimum distance in each group
 
-The final result is a data frame that has one row for each nucleus.
+The final result is a data frame that has one row for each focus.
 In that row are the name of the nearest line segment, the point where a line from the nucleus intersects the line segment, and the total length of a path from the first measurement point up to the intersection point.
 
-<img src="../images/geo_final.png" style="zoom:100%" />
+## Configuration
+
+The top level section defines options that are used by all Geometry plugins.
+
+| `[geometry]` |  |  |
+| -- | -- | -- | 
+| `sheet_name` | `'Position'` | name of sheet with position data |
+| `category_column` | `'Category'` | name of column with category values |
+| `x_coord` | `'Position X'` | name of column with $x$ coordinates |
+| `y_coord` | `'Position Y'` | name of column with $y$ coordinates |
+
+
+The Foci plugin has options that specify which rows have foci and how to create their IDs.
+
+| `[geometry.foci]` |  |  |
+| -- | -- | -- | 
+| `category` | `'Surface'` | extract rows that have this value in the category column |
+| `index` | `['Surpass Object','ID']` | names of columns to concatenate to form IDs |
+
+The options for the Measurements plugin have the same names as the Foci options, but the values specify the attributes of rows that have measurement points.
+
+| `[geometry.measurements]` |  |  |
+| -- | -- | -- | 
+| `category` | `'MeasurementPoint'` | extract rows that have this value in the category column |
+| `index` | `['Name']` | names of columns to use for IDs |
+
+> _Note: the value of the `index` option must be a list, even if the list has a single column name._
+
+The Linearize plugin does not have any options. 
+Simply including the plugin name in the configuration is enough to tell GAWP to run the linearizaation step in the workflow.
+
+| `[geometry.linearize]` |  |  |
+| -- | -- | -- | 
+
 
 ## API
 
-The Geometry plugin is accessed via the [Plugin Manager](manager.md).
+The Geometry module is accessibe via the [Plugin Manager](manager.md) as `plugins.geometry`.
 
-#### Attributes
+### `geometry`
 
-`plugins.geometry`
+**Attributes**
 
-:   A reference to the Geometry plugin.
+|  |  |
+| -- | -- |
+| `geometry.sheet_name` | name of the sheet with $x$ and $y$ coordinates of foci and measurement points |
+| `geometry.category_column` | name of the column that specifies the type of item |
+| `geometry.y_coord` | name of the column with $x$-coordinate values |
+| `geometry.x_coord` | name of the column with $x$-coordinate values |
 
-`plugins.geometry.foci`
+**Methods**
 
-:   A reference to the Foci plugin.
+- `geometry.apply(f: ExcelFile)`
 
-`plugins.geometry.measurements`
+:   Apply all plugins to the spreadsheet in file `f`.  Returns a GeoDataFrame where rows and columns depend on which plugins are installed.  Typically the result has one row per focus and columns define the positions of the foci and the locations of the nearest line segment.
 
-:   A reference to the Measurements plugin.
+**Results**
 
-`plugins.geometry.position_frame`
+Access results via the plugins, _e.g._ `geometry.foci.position_frame`.
 
-:   A Pandas DataFrame with the locations of the foci read from the Imaris spreadsheeet.  The frame has the following columns:
+### `geometry.foci`
 
-   - index: a unique ID formed by concatenating the columns defined in the `id_cols` settings in the configuration
+**Attributes**
 
-   - `point`:  a GeoPandas POINT object with the coordinates of the data point.
+|  |  |
+| -- | -- |
+| `geometry.foci.category` |  value in the Category colunn the specifies the row contains a focus |
+| `geometry.foci.index` |  names of the columns to use when creating the unique IDs for foci |
 
-`plugins.geometry.measurement_frame`
+> **Note**: The Foci plugin "inherits" settings from Geometry and may have its own value for those settings.  For example, `geometry.foci.sheet_name` is the name of the sheet containing foci._
 
-:   A Pandas DataFrame the locations of the measurement points read from the Imaris spreadsheeet.  The frame has the following columns:
+**Methods**
 
-    - index: the name of the measurement point
+-  `geometry.foci.apply(f: ExcelFile)`
 
-   - `point`:  a GeoPandas POINT object with the coordinates of the measurement point.
+:   Extract the locations of foci from the spreadsheet in file `f`, returning a GeoDataFrame.
 
-`plugins.geometry.segment_frame`
 
-:   A Pandas DataFrame with descriptions of line segments formed by connecting adjacent measurement points.  The frame has the following columns:
+**Results**
 
-    - index:  the name of the line segment, formed by concatenating two measurement point IDs
+- `geometry.foci.position_frame`
 
-    - `head`: the point at the start of the segment
+:   A GeoDataFrame with the locations of the foci read from the Imaris spreadsheeet. The index is the unique ID of the focus.
 
-    - `tail`: the point at the end of the segment
+    |  |  |
+    | --- | --- |
+    | `position` | A Point object with $x$ and $y$ coordinates of the focus |
 
-    - `segment`: a GeoPandas LINESTRING object with the head and tail of the segment
 
-    - `orientation`:  a string (NW, NE, SE, SW) intended to be used by visualizaation algorithms
+### `geometry.measurements`
 
-    - `A` and `C`: parameters of the linear equation of the segment
+**Attributes**
 
-    - `length`: the length of the segment
+|  |  |
+| -- | -- |
+| `geometry.measurements.category` |  value in the Category colunn the specifies the row contains a focus |
+| `geometry.measurements.index` |  names of the columns to use when creating the unique IDs for measurements |
 
-    - `pathlen`: the sum of distances from the start of the first segment to the start of this segment
+> **Note**: The Measurements plugin "inherits" settings from Geometry and may have its own value for those settings.  For example, `geometry.measurements.sheet_name` is the name of the sheet containing measurement points._
 
-`plugins.geometry.linearized_frame`
+**Methods**
 
-:   A Pandas DataFrame with the output of the linearization algorithm.  The frame has the following columns:
+-  `geometry.measurements.apply(f: ExcelFile)`
 
-    - index: the name of a data point
+:   Extract the locations of measurement points from the spreadsheet in file `f`.  Returns a frame of line segments created from adjance measurement points.
 
-    - `seg_name`: the ID of the line segment closest to the point
 
-    - `point`: the coordinates of the data point
+**Results**
 
-    - `head`: the of the closest line segment
+- `plugins.geometry.measurement_frame`
 
-    - `tail`: the tail of the closest line segment
+:   A GeoDataFrame with the locations of the measurement points read from the Imaris spreadsheeet.  The index is the name of the measurement point.
 
-    - `distance`: the distance from the data point to the line segment
+    |  |  |
+    | --- | --- |
+    | `point` | a Point object with the $x$ and $y$ coordinates of the measurement point |
 
-    - `loc`: the point on the segment that is closest to the data point
+- `plugins.geometry.segment_frame`
 
-    - `orientation`: a string (NW, NE, SE, SW) intended to be used by visualizaation algorithms
+:   A GeoDataFrame with descriptions of line segments formed by connecting adjacent measurement points.  The index is the name of the line segment, formed by concatenating two measurement point IDs.
 
-    - `pathlen`: the sum of distances from the start of the first segment to the start of the segments closest to the point
+    |  |  |
+    | --- | --- |
+    | `head` |  the point at the start of the segment |
+    | `tail` |  the point at the end of the segment |
+    | `segment` |  a GeoPandas LINESTRING object with the head and tail of the segment |
+    | `orientation` |   a string (NW, NE, SE, SW) intended to be used by visualizaation algorithms |
+    | `A` | parameter of the linear equation of the segment (see below) |
+    | `C` | parameter of the linear equation of the segment (see below) |
+    | `length` |  the length of the segment |
+    | `pathlen` |  the sum of distances from the start of the first segment to the start of this segment |
 
-    - `pathseg`: the distance from the start of the segment to the location where a line from the data point intersects the segment
+> The `A` and `C` columns have the parameters of the line $Ax + By + C = 0$ connecting each focus to a point on the nearest segment.
 
-    - `pathloc`: the normalized distance from the start of the first segment to the location where the data point intersects the segment
 
-#### Methods
+### `geometry.linearize`
 
-`plugins.geometry.apply(xls_file)`
+**Attributes**
 
-:   Read the positions of foci and measurments from an open XLS file.
+None.
 
-`plugins.geometry.linearize()`
+**Methods**
 
-:   Execute the linearization algorithm.  If a Measurement plugin is configured
-    the output is a frame that has the closest line segment to each data point,
-    otherwise the output is just a referencee to the positions of the points.
-    
+-  `geometry.linearize.apply()`
+
+:   Apply the linearization algorithm using the points in `geometry.foci.position_frame` and the line segments in `geometry.measurements.segment_frame`.  Returns a frame with linearized foci.
+
+**Results**
+
+- `plugins.geometry.linearized_frame`
+
+:   A GeoDataFrame with the output of the linearization algorithm.  The frame is indexed by the name of a focus point.
+
+    |  |  |
+    | --- | --- |
+    | `seg_name` | the ID of the line segment closest to the point |
+    | `point` | the coordinates of the data point |
+    | `head` | the of the closest line segment |
+    | `tail` | the tail of the closest line segment |
+    | `distance` | the distance from the data point to the line segment |
+    | `loc` | the point on the segment that is closest to the data point |
+    | `orientation` | a string (NW, NE, SE, SW) intended to be used by visualizaation algorithms |
+    | `pathlen` | the sum of distances from the start of the first segment to the start of the segments closest to the point |
+    | `pathseg` | the distance from the start of the segment to the location where a line from the data point intersects the segment |
+    | `pathloc` | the normalized distance from the start of the first segment to the location where the data point intersects the segment |

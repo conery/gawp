@@ -212,32 +212,17 @@ When running GAWP from a Jupyter notebook the easiest way to configure a workflo
 
 Here is an example of how to define the workflow that uses all three Geometry plugins:
 
-```
-WF = '''
-[geometry]
-[geometry.foci]
-[geometry.measurements]
-'''
-```
+<img src="../images/config_min_conf.png" style="zoom:45%" />
 
 Now to install the plugins import the function that configures a workflow and pass it the string:
 
-```
-from gawp.config import initialize_config
+<img src="../images/config_install.png" style="zoom:45%" />
 
-initialize_config(WF)
-```
 
 From here you can access the installed plugins via the [plugin manager](manager.md).
 For example, this code cell opens an Imaris spreadsheet and then runs all of the installed Geometry plugins:
 
-```
-from gawp.io import open_spreadsheet
-from gawp.plugin import plugins
-
-xls_file = open_spreadsheet('data/herm_5.xlsx')
-df = plugins.geometry.apply(xls_file)
-```
+<img src="../images/config_apply.png" style="zoom:45%" />
 
 The next section ([Using Plugins in an Application](manager_intro.md)) has some more examples of how to use plugins and access their results.
 

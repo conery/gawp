@@ -39,14 +39,25 @@ For more details see the complete documentation at [Plugin Manager](manager.md).
 
 ### Geometry
 
+`plugins.geometry.foci.apply(xls_file)`
+
+:   Read the positions of foci from an open XLS file.
+
+    Saves the results in `plugins.geometry.foci.position_frame`.
+
+`plugins.geometry.foci.apply(xls_file)`
+
+:   Read the positions of measurement points, assemble them into line segments.
+
+    Saves the results in  `plugins.geometry.measurements.measurement_frame` and `plugins.geometry.measurements.segment_frame`.
+
+`plugins.geometry.foci.apply(xls_file)`
+
+:   Run the linearization algorithm, save the results in `plugins.geometry.linearize.linearized_frame`.
+
 `plugins.geometry.apply(xls_file)`
 
-:   Read the positions of foci and (if configured) measurments from an open XLS file.
-
-    Saves the results in `plugins.geometry.position_frame` and `plugins.geometry.measurement_frame`.
-
-    If the Linearize plugin is installed the linearization algorithm is called and the
-    results are saved in `plugins.geometry.linearized_frame`.
+:   Calls the `apply` method for all installed geometry plugins.
 
 ### Join
 
@@ -82,5 +93,5 @@ column named `seg_name`.  This is how the main loop in the command line applicat
 calls `stages.apply`:
 
 ```
-plugins.stages.apply(fn, plugins.geometry.linearized_frame[['seg_name']])
+plugins.stages.apply(fn, plugins.geometry.linearized.linearized_frame[['seg_name']])
 ```

@@ -12,7 +12,7 @@ requires = ["hatchling", "hatch-vcs"]
 
 [project]
 name = "gawp"
-version = "0.2.2"
+version = "0.3.0"
 description = "Germline Analysis with Pandas"
 authors = [
     { name = "John Conery", email = "conery@uoregon.edu" },

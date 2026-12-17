@@ -2,7 +2,16 @@
 
 Like most shell commands we run `gawp` by typing its name followed by various options and arguments.
 
-Type this to see the "usage" message:
+First, run the command with the `--version` option to see which version you installed:
+
+```
+$ gawp --version          
+0.3.0
+```
+
+Compare the output with the version number of the documentation (displayed under the project name in the upper left corner of your browser window) to make sure you have the latest version.
+
+Next, type this to see GAWP's "usage" message:
 
 ```
 $ gawp --help
@@ -42,10 +51,9 @@ It will run the sample workflow on a single spreadsheet named `herm_5.xlsx`:
 
 ```
 $ gawp run --preview --file data/herm_5.xlsx 
-...                                                                                             $ gawp run --preview --file data/herm_5.xlsx 
+...
 INFO     config: added geometry
 INFO     Linearizing herm_5
-INFO       geometry.position_frame: 100 foci 
 ...
 ```
 

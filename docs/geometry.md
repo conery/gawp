@@ -2,7 +2,7 @@
 
 All of the "heavy lifting" of the linearization pipeline is done in the Geometry module.
 
-The data used by this module is typically on a sheet named "Positions", such as this one from an example data set:
+The data used by this module is typically on a sheet named "Positions" in the Imaris spreadsheet, such as this one from an example data set:
 
 <img src="../images/geo_sheet.png" style="zoom:100%" />
 
@@ -34,7 +34,7 @@ The third plugin (`geometry.linearize`) does all the calculations required to ma
 
 The plugin computes the distance from each focus point to every line segment and then selects the line segment that has the shortest distance:
 
-- start by making the cross product of the position frame and segment frame in order to make all combinations of foci and segments (in the example data, there are 100 foci and 15 segments, so the cross product will have 1500 rows)
+- start by making the cross product of the position frame and segment frame in order to make all combinations of foci and segments (in the example data, there are 100 foci and 16 segments, so the cross product will have 1600 rows)
 - compute the distances and add them to the cross product frame.
 - group the rows by IDs
 - find the minimum distance in each group
@@ -94,7 +94,7 @@ The Geometry module is accessibe via the [Plugin Manager](manager.md) as `plugin
 
 **Methods**
 
-- `geometry.apply(f: ExcelFile)`
+- `geometry.apply(f: ExcelFile) -> GeoDataFrame`
 
 :   Apply all plugins to the spreadsheet in file `f`.  Returns a GeoDataFrame where rows and columns depend on which plugins are installed.  Typically the result has one row per focus and columns define the positions of the foci and the locations of the nearest line segment.
 
@@ -115,7 +115,7 @@ Access results via the plugins, _e.g._ `geometry.foci.position_frame`.
 
 **Methods**
 
--  `geometry.foci.apply(f: ExcelFile)`
+-  `geometry.foci.apply(f: ExcelFile) -> GeoDataFrame`
 
 :   Extract the locations of foci from the spreadsheet in file `f`, returning a GeoDataFrame.
 
@@ -129,6 +129,10 @@ Access results via the plugins, _e.g._ `geometry.foci.position_frame`.
     |  |  |
     | --- | --- |
     | `position` | A Point object with $x$ and $y$ coordinates of the focus |
+
+- `geometry.foci.all_columns`
+
+:   A DataFrame with all of the data used to create the position frame.
 
 
 ### `geometry.measurements`
@@ -144,7 +148,7 @@ Access results via the plugins, _e.g._ `geometry.foci.position_frame`.
 
 **Methods**
 
--  `geometry.measurements.apply(f: ExcelFile)`
+-  `geometry.measurements.apply(f: ExcelFile) -> GeoDataFrame`
 
 :   Extract the locations of measurement points from the spreadsheet in file `f`.  Returns a frame of line segments created from adjance measurement points.
 
@@ -176,6 +180,9 @@ Access results via the plugins, _e.g._ `geometry.foci.position_frame`.
 
 > The `A` and `C` columns have the parameters of the line $Ax + By + C = 0$ connecting each focus to a point on the nearest segment.
 
+- `geometry.measurements.all_columns`
+
+:   A DataFrame with all of the data used to create the measurements frame.
 
 ### `geometry.linearize`
 
@@ -185,9 +192,9 @@ None.
 
 **Methods**
 
--  `geometry.linearize.apply()`
+-  `geometry.linearize.apply(points: GeoDataFrame, segments: GeoDataFrame) -> GeoDataFrame`
 
-:   Apply the linearization algorithm using the points in `geometry.foci.position_frame` and the line segments in `geometry.measurements.segment_frame`.  Returns a frame with linearized foci.
+:   Apply the linearization algorithm using the points read by the Foci plugin and the line segments created by the Measurements plugin.  Returns a frame with linearized foci.
 
 **Results**
 

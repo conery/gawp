@@ -11,12 +11,15 @@ Next to that are columns for transitions between stages and additional notes.
 The Stages plugin creates a new column to add to the final output.
 For each data point the plugin uses the ID of the closest line segment (now saved in the `seg_name` column of the linearized data frame) to assign the meiotic stage according to the measurement points in the stage table.
 
-## Plugin Configuration
+## Configuration
 
-The attributes that can be assigned in the `stages` section of the configuration are listed in this table:
+The Stages plugin is included in a workflow by adding a section named `stages` to the configuration.
 
-| Attribute | Default | Note |
+> _This is an exception to the rule that plugin names correspond to subsection headings; for Stages the plugin is a top level section header._
+
+| `[stages]` |  |  |
 | -- | -- | -- |
+|    |  **Default** | **Note** |
 | `file` | (required) | name of the XLS file with stage transitions |
 | `index` | `'GonadID'` | the name of the column with file names |
 | `filter_column` | `'Stitched?'` | name of a column to filter rows |
@@ -41,30 +44,37 @@ As long as the number of column names matches the number of stage names the name
 
 The Stages plugin is accessed via the [Plugin Manager](manager.md).
 
-#### Attributes
+**Attributes**
 
-`plugins.stages`
+|  |  |
+| -- | -- |
+| `stages.file` |  name of the XLS file with stage transitions |
+| `stages.index`  | the name of the column with file names |
+| `stages.filter_column`  | name of a column to filter rows |
+| `stages.filter` | value used by the filter column |
+| `stages.stage_columns`  | the names of the columns with stage transitions |
+| `stages.stage_names` | the names to use in the output |
 
-:   A reference to the Stages plugin.
+**Methods**
 
-`plugins.stages.boundaries`
+- `stages.read_stage_boundaries() -> DataFrame`
 
-:   A Pandas DataFrame based on the contents of the stage transitions spreadsheet, containing one row per data set.
+:   Opens the XLS file containing stage transitions (using the file name from the configuration), returns the contents as a Pandas DataFrame indexed by the values in the column specified in the configuration.
 
-`plugins.stages.stage_frame`
-
-:   A Pandas DataFrame created by the `apply` method.  It will have the same number of rows and same index as the
-    segments frame passed to `apply`, and one column with assigned stage names.
-
-#### Methods
-
-`plugins.stages.read_stage_boundaries()`
-
-:   Opens the XLS file containing stage transitions (using the file name from the configuration), saves the contents as a Pandas DataFrame.
-
-`plugins.group.apply(fn, segments)`
+- `stages.apply(fn, segments) -> DataFrame`
 
 :   Assign meiotic stage names to each data point.  `fn` is the name of a data set (the name of the file used to find stage names in the stage transitions table).
     `segments` is a frame with segment names, indexed by data point ID.
-    The output will have the same number of rows, and a column with 
+    Returns a copy of the segments frame with a new column containing the meiotic stage assigned to each focus.
+
+**Results**
+
+- `stages.boundaries`
+
+:   A Pandas DataFrame based on the contents of the stage transitions spreadsheet, containing one row per data set.
+
+- `stages.stage_frame`
+
+:   A Pandas DataFrame created by the `apply` method.  It will have the same number of rows and same index as the
+    segments frame passed to `apply`, and one column with assigned stage names.
 

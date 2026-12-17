@@ -1,8 +1,10 @@
 # Group
 
-## Counting Spots
+A Group plugin is a Join plugin with a twist.
+Instead of simply copying data from one of the input sheets the data is sorted into groups and the output is the number of items in each group.
 
-The Group stage summarizes the data in one of the sheets to produce counts.
+> _More precisely, the output can be the result of applying any "aggregation function" to the group.  Counting is the default._
+
 The process is best explained using a sheet from one of the example data sets.
 
 A sheet named "Intensity Max Ch=4 Img=1" has a table that connects spots to surfaces.
@@ -14,7 +16,7 @@ There are two parts to the table.
 The upper part has the word "Surface" in the Category column, and the lower part (shaded in green) has "Spot" in that column.
 
 The essential thing to know about this table is that unlike most other sheets, the leftmost column, labeled "Intensity Max", does not actually contain intensity values.
-Those numbers are IDs.
+Instead, those numbers are IDs.
 For the surface rows IDs are numbers ranging from 1 to 53, which is the number of surfaces in the data set.
 
 For the spots, the number in the left column is the ID of the surface that (according to Imaris) the spot is closest to.
@@ -45,23 +47,33 @@ The yellow shading highlights the fact that the join is using the column named "
 
 <img src="../images/group_final.png" style="zoom:100%" />
 
-## Plugin Configuration
+## Configuration
 
-The configuration section that adds a Group plugin should have a name consisting of the word "group", a period, and a name.
+The top level section does not have any options, so a configuration file that includes this module has just a single line. 
+
+| `[group]` |  |  |
+| -- | -- | -- | 
+
+Since the section is empty the top level section can be skipped and the configuration can have only subsections for the plugins to install.
+
+To create a Group plugin, use a subsection header that consists of the word "group", a period, and a name.
+The name can be any string; it is not used by the plugin itself.
 Within each section define the attributes to use for that plugin:
 
-| Attribute | Default | Note |
+| `[group.X]` |  |  |
 | -- | -- | -- |
-| `sheet` | (required) | name of the sheet with data to join |
-| `column` | (required) | column that contains the data to copy |
+| `sheet` | (required) | name of the sheet with data to group |
+| `column` | (required) | column that contains the data |
 | `category_column` | `''` | column for filtering rows |
 | `category` | `''` | value for filtering rows |
 | `group` |  (required) | the value for rows to group by |
-| `aggregation_function` |  `count` | |
+| `aggregation_function` |  `count` | (see below) |
 | `aggregation_name` |  (required) | name for the output column |
 | `index` | `''` | names of columns for creating IDs |
 
 If the `category_column`, `category`, or `index` attributes are left out they are copied from the Geometry plugin.
+
+The default aggregation function is `count`.  It can be replaced by any other built-in aggregation functions implemented in Pandas (see [Aggregation](https://pandas.pydata.org/pandas-docs/stable/user_guide/groupby.html#aggregation)).
 
 #### Example
 
@@ -84,20 +96,57 @@ aggregation_name = 'RAD51'
 
 The Group plugins are accessed via the [Plugin Manager](manager.md).
 
-`plugins.group`
+### `group`
 
-:   A reference to the top level Group plugin, which maintains a list of objects, one for each group to create.
+**Attributes**
 
-`plugins.group.sheets`
+|  |  |
+| -- | -- |
+| `group.sheets` | a list of GroupSheet objects, one for each installed Group plugin |
 
-:   A list of GroupSheet objects, each of which has specifications for grouping one column.
+**Methods**
 
-`plugins.join.grouped_frame`
+- `group.apply(f: ExcelFile) -> GeoDataFrame`
 
-:   A Pandas DataFrame created by the `apply` method.  It has one column for each group created.
+:   Apply all Group plugins to the spreadsheet in file `f`.  Returns a GeoDataFrame with one column per plugin.
 
-#### Methods
+**Results**
 
-`plugins.group.apply()`
+- `group.grouped_frame`
 
-:   Iterates over all sheets, extracting the data, forming groups, and saving them in the output frame.
+:   A Pandas DataFrame with one column for each group created from the input spreadsheet.  The frame is indexed by focus point ID.
+
+### `group.X`
+
+Each installed Group plugin has its own attributes.  They can be applied individually, and we can access their results separately.
+
+**Attributes**
+
+|  |  |
+| -- | -- | 
+| `group.sheets[i].sheet_name` | name of the sheet to use for plugin _i_ |
+| `group.sheets[i].column` | column that contains the data for plugin _i_ |
+| `group.sheets[i].category_column` |  column for filtering rows for plugin _i_ |
+| `group.sheets[i].category` | value for filtering rows for plugin _i_ |
+| `group.sheets[i].group` | the value for rows to group by for plugin _i_ |
+| `group.sheets[i].aggregation_function` | the aggregation function used by plugin _i_ |
+| `group.sheets[i].aggregation_name` | name of the output column for plugin _i_ |
+| `group.sheets[i].index` | names of columns for creating IDs for plugin _i_ |
+
+
+**Methods**
+
+- `group.sheets[i].apply(f: ExcelFile) -> GeoDataFrame`
+
+:   Group the data from the input sheet used for plugin _i_.
+
+**Results**
+
+- `group.sheets[i].output_frame`
+
+:   A DataFrame with a single column containing the data from the Imaris spreasheet grouped by this plugin.
+
+- `group.sheets[i].all_columns`
+
+:   A DataFrame with all of the data read from the Imaris sheet for this plugin.
+

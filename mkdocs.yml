@@ -41,7 +41,7 @@ nav:
       - "Input Files": tutorial_cli_files.md
       - "Joins": tutorial_cli_join.md
       - "Output Files": tutorial_cli_output.md
-      - "Review and Summary": tutorial_cli_summary.md
+      # - "Review and Summary": tutorial_cli_summary.md
     - "Jupyter Notebook":
       - tutorial_jupyter.md
   - "Overview":

@@ -76,8 +76,6 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_output/">Output Files</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_summary/">Review and Summary</a>
-                </li>
     </ul>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" >Jupyter Notebook</a>
@@ -148,7 +146,7 @@
               
                 <h1 id="geometry">Geometry</h1>
 <p>All of the "heavy lifting" of the linearization pipeline is done in the Geometry module.</p>
-<p>The data used by this module is typically on a sheet named "Positions", such as this one from an example data set:</p>
+<p>The data used by this module is typically on a sheet named "Positions" in the Imaris spreadsheet, such as this one from an example data set:</p>
 <p><img src="../images/geo_sheet.png" style="zoom:100%" /></p>
 <p>The first set of rows (highlighted in blue) have "Surface" in the Category column.
 The second group (highlighted in green) has "MeasurementPoint" in the Category column.</p>
@@ -166,7 +164,7 @@ These are saved in a second GeoDataFrame, indexed by the segment name (formed by
 <p>The third plugin (<code>geometry.linearize</code>) does all the calculations required to map foci to line segments.</p>
 <p>The plugin computes the distance from each focus point to every line segment and then selects the line segment that has the shortest distance:</p>
 <ul>
-<li>start by making the cross product of the position frame and segment frame in order to make all combinations of foci and segments (in the example data, there are 100 foci and 15 segments, so the cross product will have 1500 rows)</li>
+<li>start by making the cross product of the position frame and segment frame in order to make all combinations of foci and segments (in the example data, there are 100 foci and 16 segments, so the cross product will have 1600 rows)</li>
 <li>compute the distances and add them to the cross product frame.</li>
 <li>group the rows by IDs</li>
 <li>find the minimum distance in each group</li>
@@ -303,7 +301,7 @@ Simply including the plugin name in the configuration is enough to tell GAWP to 
 </table>
 <p><strong>Methods</strong></p>
 <ul>
-<li><code>geometry.apply(f: ExcelFile)</code></li>
+<li><code>geometry.apply(f: ExcelFile) -&gt; GeoDataFrame</code></li>
 </ul>
 <dl>
 <dd>Apply all plugins to the spreadsheet in file <code>f</code>.  Returns a GeoDataFrame where rows and columns depend on which plugins are installed.  Typically the result has one row per focus and columns define the positions of the foci and the locations of the nearest line segment.</dd>
@@ -335,7 +333,7 @@ Simply including the plugin name in the configuration is enough to tell GAWP to 
 </blockquote>
 <p><strong>Methods</strong></p>
 <ul>
-<li><code>geometry.foci.apply(f: ExcelFile)</code></li>
+<li><code>geometry.foci.apply(f: ExcelFile) -&gt; GeoDataFrame</code></li>
 </ul>
 <dl>
 <dd>Extract the locations of foci from the spreadsheet in file <code>f</code>, returning a GeoDataFrame.</dd>
@@ -363,6 +361,12 @@ Simply including the plugin name in the configuration is enough to tell GAWP to 
 </table>
 </dd>
 </dl>
+<ul>
+<li><code>geometry.foci.all_columns</code></li>
+</ul>
+<dl>
+<dd>A DataFrame with all of the data used to create the position frame.</dd>
+</dl>
 <h3 id="geometrymeasurements"><code>geometry.measurements</code></h3>
 <p><strong>Attributes</strong></p>
 <table>
@@ -388,7 +392,7 @@ Simply including the plugin name in the configuration is enough to tell GAWP to 
 </blockquote>
 <p><strong>Methods</strong></p>
 <ul>
-<li><code>geometry.measurements.apply(f: ExcelFile)</code></li>
+<li><code>geometry.measurements.apply(f: ExcelFile) -&gt; GeoDataFrame</code></li>
 </ul>
 <dl>
 <dd>Extract the locations of measurement points from the spreadsheet in file <code>f</code>.  Returns a frame of line segments created from adjance measurement points.</dd>
@@ -469,15 +473,21 @@ Simply including the plugin name in the configuration is enough to tell GAWP to 
 <blockquote>
 <p>The <code>A</code> and <code>C</code> columns have the parameters of the line <span class="arithmatex">\(Ax + By + C = 0\)</span> connecting each focus to a point on the nearest segment.</p>
 </blockquote>
+<ul>
+<li><code>geometry.measurements.all_columns</code></li>
+</ul>
+<dl>
+<dd>A DataFrame with all of the data used to create the measurements frame.</dd>
+</dl>
 <h3 id="geometrylinearize"><code>geometry.linearize</code></h3>
 <p><strong>Attributes</strong></p>
 <p>None.</p>
 <p><strong>Methods</strong></p>
 <ul>
-<li><code>geometry.linearize.apply()</code></li>
+<li><code>geometry.linearize.apply(points: GeoDataFrame, segments: GeoDataFrame) -&gt; GeoDataFrame</code></li>
 </ul>
 <dl>
-<dd>Apply the linearization algorithm using the points in <code>geometry.foci.position_frame</code> and the line segments in <code>geometry.measurements.segment_frame</code>.  Returns a frame with linearized foci.</dd>
+<dd>Apply the linearization algorithm using the points read by the Foci plugin and the line segments created by the Measurements plugin.  Returns a frame with linearized foci.</dd>
 </dl>
 <p><strong>Results</strong></p>
 <ul>

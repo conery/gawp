@@ -78,8 +78,6 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_output/">Output Files</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_summary/">Review and Summary</a>
-                </li>
     </ul>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" >Jupyter Notebook</a>
@@ -145,7 +143,12 @@
               
                 <h2 id="the-gawp-command">The <code>gawp</code> Command</h2>
 <p>Like most shell commands we run <code>gawp</code> by typing its name followed by various options and arguments.</p>
-<p>Type this to see the "usage" message:</p>
+<p>First, run the command with the <code>--version</code> option to see which version you installed:</p>
+<pre><code>$ gawp --version          
+0.3.0
+</code></pre>
+<p>Compare the output with the version number of the documentation (displayed under the project name in the upper left corner of your browser window) to make sure you have the latest version.</p>
+<p>Next, type this to see GAWP's "usage" message:</p>
 <pre><code>$ gawp --help
 usage: gawp [-h] [--log X] {run,review,status} ...
 
@@ -178,10 +181,9 @@ The default is `gawp.toml` in the current directory. -->
 <p>Go ahead and type the command shown below.
 It will run the sample workflow on a single spreadsheet named <code>herm_5.xlsx</code>:</p>
 <pre><code>$ gawp run --preview --file data/herm_5.xlsx 
-...                                                                                             $ gawp run --preview --file data/herm_5.xlsx 
+...
 INFO     config: added geometry
 INFO     Linearizing herm_5
-INFO       geometry.position_frame: 100 foci 
 ...
 </code></pre>
 <div class="admonition note">

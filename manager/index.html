@@ -76,8 +76,6 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_output/">Output Files</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../tutorial_cli_summary/">Review and Summary</a>
-                </li>
     </ul>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" >Jupyter Notebook</a>
@@ -143,60 +141,58 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="plugin-manager">Plugin Manager</h1>
-<p>The Plugin Manager is a module that keeps track of which plugins have been installed for an application.</p>
-<p>GAWP defines a global variable named <code>plugins</code> that can be accessed by all of the modules in GAWP and by applications.
-As the <code>initialize_config</code> function creates plugins they are registered with the plugin manager, where they become accessible as attributes of the <code>plugins</code> object.</p>
-<p>All of the attributes are initially set to <code>None</code>.
-An application can check to see if a plugin was installed by testing the value of an attribute, <em>e.g.</em></p>
-<pre><code>if plugins.join is not None:
-    # do something with joins
+<p>The Plugin Manager is a module that keeps track of which plugins have been installed for an application and provides us an interface for working with the plugins.</p>
+<p>To use the manager import a global variable named <code>plugins</code>:</p>
+<pre><code>from gawp.plugin import plugins
 </code></pre>
-<table>
-<thead>
-<tr>
-<th>Attribute</th>
-<th>Plugin</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>plugins.io</code></td>
-<td>IO</td>
-<td>required by command line applications</td>
-</tr>
-<tr>
-<td><code>plugins.geometry</code></td>
-<td>Geometry</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plugins.geometry.foci</code></td>
-<td>Foci</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plugins.geometry.measurements</code></td>
-<td>Measurements</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plugins.join</code></td>
-<td>Join</td>
-<td>a list of JoinSheet objects</td>
-</tr>
-<tr>
-<td><code>plugins.group</code></td>
-<td>Group</td>
-<td>a list of GroupSheet objects</td>
-</tr>
-<tr>
-<td><code>plugins.stages</code></td>
-<td>Stages</td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p>The variable is a reference to an object with attributes that have the same names as the top level sections in a configuration file.
+For example, <code>plugins.geometry</code> is a reference to the Geometry module, <code>plugins.join</code> gives us access to the Join plugins, and so on.</p>
+<p>Here is a complete list:</p>
+<ul>
+<li>
+<dl>
+<dt><code>plugins.io</code></dt>
+<dd>Provides access to the IO module; use it to call functions defined in that module, <em>e.g.</em> </dd>
+</dl>
+</li>
+</ul>
+<pre><code>        &gt;&gt;&gt; plugins.io.get_spreadsheet_names()
+</code></pre>
+<ul>
+<li>
+<dl>
+<dt><code>plugins.geometry</code></dt>
+<dd>A reference to the Geometry module.  Any Geometry plugins that were installed are accessibe by name, for example <code>plugins.geometry.foci</code>.</dd>
+</dl>
+</li>
+<li>
+<dl>
+<dt><code>plugins.join</code></dt>
+<dd>A reference to the Join module. Use an expression of the form <code>plugins.join.sheets[i]</code> to access one of the plugins.</dd>
+</dl>
+</li>
+<li>
+<dl>
+<dt><code>plugins.group</code></dt>
+<dd>References the Group module.  Use <code>plugins.group.sheets[i]</code> to access a plugin.</dd>
+</dl>
+</li>
+<li>
+<dl>
+<dt><code>plugins.stages</code></dt>
+<dd>A reference to the Stages plugin.</dd>
+</dl>
+</li>
+</ul>
+<h4 id="test-to-make-sure-modules-are-installed">Test to Make Sure Modules Are Installed</h4>
+<p>GAWP uses a function named <code>initialize_config</code> to install plugins (it's described on the page for the <a href="../config/#configuration-cells-in-jupyter-notebooks">Config module</a>).
+When it is called it resets all of the fields of <code>plugins</code> to None.</p>
+<p>If you try to make a reference to an attribute of a plugin that was not installed you will get a error message that might seem confusing.
+Here is an example, after initializing a workflow that does not include Join plugins:</p>
+<p><img src="../images/plugins_error.png" style="zoom:45%" /></p>
+<p>This error occurred because <code>plugins.join</code> is None and Python tried to look up the "sheets" attribute of None.</p>
+<p>To avoid these kinds of errors, check to make sure a plugin exists before accessing its attributes:</p>
+<p><img src="../images/plugins_ok.png" style="zoom:45%" /></p>
               
             </div>
           </div><footer>
